@@ -572,7 +572,7 @@ main aside.enroll{position:relative;top:0}
           <details class="phase acc">
             <summary><span class="ph-main"><span class="ph-t">Phase 1: Foundation</span><span class="ph-s">Ubuntu Server and command-line mastery</span></span><span class="ph-r">Sessions 1&ndash;25</span></summary>
             <ol class="sessions" role="list">
-              <li data-n="1">Session 01</li><li data-n="2">Session 02</li><li data-n="3">Session 03</li><li data-n="4">Session 04</li><li data-n="5">Session 05</li>
+              <li data-n="1"><a href="/freelancing-training/linux-freelancing-training/session-01/">Session 01</a></li><li data-n="2">Session 02</li><li data-n="3">Session 03</li><li data-n="4">Session 04</li><li data-n="5">Session 05</li>
               <li data-n="6">Session 06</li><li data-n="7">Session 07</li><li data-n="8">Session 08</li><li data-n="9">Session 09</li><li data-n="10">Session 10</li>
               <li data-n="11">Session 11</li><li data-n="12">Session 12</li><li data-n="13">Session 13</li><li data-n="14">Session 14</li><li data-n="15">Session 15</li>
               <li data-n="16">Session 16</li><li data-n="17">Session 17</li><li data-n="18">Session 18</li><li data-n="19">Session 19</li><li data-n="20">Session 20</li>
@@ -735,7 +735,7 @@ var DOCS=[];
   var items=document.querySelectorAll('.sessions [data-n]');
   Array.prototype.forEach.call(items,function(li){
     var id=DOCS[parseInt(li.getAttribute('data-n'),10)-1];
-    if(!id)return;
+    if(!id||li.querySelector('a'))return;
     var a=document.createElement('a'),label=li.textContent,hint=document.createElement('span');
     a.href='https://docs.google.com/document/d/'+encodeURIComponent(id)+'/edit?usp=sharing';
     a.target='_blank';a.rel='noopener';a.textContent=label;
