@@ -191,7 +191,5 @@ For training enquiries, visit [Freelancing Training](https://schooloffreelancing
 
 For technical project enquiries, visit [Project Support](https://schooloffreelancing.com/project-support).
 
----
-
 **Built by Freelancers, for Freelancers.**
 
