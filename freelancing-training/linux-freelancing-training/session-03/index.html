@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 3: Freelancer.com Profile Setup | School Of Freelancing</title>
+<meta name="description" content="Session 3 of Linux freelancing training: Freelancer.com policies, platform navigation, profile and portfolio preparation, and sample bid writing.">
+<link rel="canonical" href="https://schooloffreelancing.com/freelancing-training/linux-freelancing-training/session-03/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ECEFF2;--ink:#0C1118;--cobalt:#1F3BFF;--green:#2BD576;--muted:#475160;--line:#C3CAD2;--mono:ui-monospace,'Ubuntu Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.6 'Ubuntu',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(860px,100% - 40px);margin-inline:auto}
+a{color:var(--cobalt);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{background:var(--cobalt);color:#fff;padding:56px 0 64px}
+header a,header :focus-visible{color:#fff;outline-color:#fff}
+.crumbs{font-size:.95rem;margin-bottom:34px}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px}
+.crumbs li+li::before{content:"/" / "";margin-right:10px;opacity:.7}
+.crumbs a{display:inline-block;padding:4px 0;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs [aria-current]{display:inline-block;padding:4px 0;font-weight:700}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:12em}
+.meta{margin-top:18px;font-size:1.15rem}
+.term{margin-top:40px;background:var(--ink);border-radius:10px;padding:24px}
+.term label{display:block;font-weight:700;margin-bottom:8px}
+.term input{width:100%;max-width:320px;font:1rem var(--mono);padding:11px 12px;border:1px solid #6B7889;border-radius:6px;background:#18202A;color:#fff}
+.term input::placeholder{color:#9AA6B6}
+.cmd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;font:clamp(1.05rem,3.4vw,1.6rem)/1.4 var(--mono);color:var(--green)}
+.cmd code::before{content:"$ " / "";color:#9AA6B6}
+button{font-family:inherit;font-size:.95rem;font-weight:700;padding:11px 18px;border-radius:6px;border:2px solid #fff;background:#fff;color:var(--ink);cursor:pointer}
+.hint{font-size:.95rem;color:#C9D1DB;margin-top:10px}
+.progressbar{position:sticky;top:72px;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.progressbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+progress{flex:1;height:10px;appearance:none;border:0;background:var(--paper);border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--paper)}
+progress::-webkit-progress-value{background:var(--cobalt);transition:width .25s}
+progress::-moz-progress-bar{background:var(--cobalt)}
+.count{font-weight:700;white-space:nowrap}
+main{padding:56px 0 72px}
+main h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:56px 0 20px}
+main h2:first-child{margin-top:0}
+.goals{padding-left:22px}
+.goals li,.assess li{margin-bottom:6px}
+.task{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-top:2px solid var(--ink)}
+.num{font-size:3.2rem;font-weight:800;line-height:1;color:var(--cobalt)}
+.task h3{font-size:1.4rem;margin-bottom:12px}
+.task ul{padding-left:20px}
+.task li{margin-bottom:8px;max-width:68ch}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--cobalt)}
+.task:has(:checked) .num{color:#137A43}
+.assess{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 24px 18px 48px}
+.next{margin-top:24px}
+.next p{margin-bottom:20px}
+.next a{display:inline-block;background:var(--cobalt);color:#fff;font-weight:700;padding:13px 22px;border-radius:6px;text-decoration:none}
+.next a:hover{background:var(--ink)}
+#site-footer :focus-visible{outline-color:#fff}
+@media(max-width:560px){.task{grid-template-columns:36px 1fr;gap:10px}.num{font-size:2.2rem}.term{padding:18px}.cmd code{flex-basis:100%;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* site menu and footer */
+ul[role=list],#site-footer ul{list-style:none}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap,#site-footer .wrap{width:min(1160px,100% - 48px)}
+.nav a,#site-footer a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;white-space:nowrap}
+.logo b{width:34px;height:34px;border-radius:6px;background:var(--cobalt);display:grid;place-items:center;flex:none}
+.logo svg{width:18px;height:18px;fill:#fff}
+.links{display:flex;gap:6px;align-items:center}
+.links a{display:block;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.97rem}
+.nav .links a:hover{background:var(--ink);color:#fff}
+.nav .links a[aria-current]{background:#DEE3E8}
+.nav .links a[aria-current]:hover{background:var(--ink)}
+.nav .links a.cta{margin-left:8px;padding:11px 22px;background:var(--cobalt);color:#fff}
+.nav .links a.cta:hover{background:var(--ink)}
+.burger{display:none;width:46px;height:46px;padding:0;border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font-size:1.2rem}
+.burger[aria-expanded=true]{background:var(--ink);color:#fff}
+#site-footer{background:var(--ink);color:#C9D1DB;padding:64px 0 32px;border-top:1px solid #2A3440}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px}
+.fg p{font-size:.95rem;margin-bottom:14px}
+.fg h3{color:#fff;font-size:1.05rem;margin-bottom:16px}
+.fg li a{display:inline-block;padding:4px 0;font-size:.95rem}
+#site-footer .logo,#site-footer strong,#site-footer a:hover{color:#fff}
+#site-footer p a{text-decoration:underline;text-underline-offset:3px}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.soc a{padding:7px 13px;border-radius:4px;border:1px solid #3A4552;font-size:.85rem}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid #2A3440;font-size:.88rem}
+@media(max-width:1000px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;padding:10px 16px 16px;box-shadow:0 18px 30px rgba(12,17,24,.16)}
+.links.open{display:flex}.burger{display:block}
+.nav .links a.cta{margin:8px 0 0;text-align:center}
+}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+@media(max-width:360px){.logo{font-size:.95rem}}
+
+/* session 2 content */
+main h3{font-size:1.4rem;margin:32px 0 14px}
+.task h3{margin-top:0}
+.task p{margin:14px 0 8px;max-width:68ch}
+.task ol,.goals{padding-left:22px}
+main>p{margin:12px 0;max-width:68ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+th{background:#DEE3E8}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checklist input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--cobalt)}
+</style>
+</head>
+<body>
+<nav class="nav" id="site-nav" aria-label="Main navigation">
+  <div class="wrap bar">
+    <a class="logo" href="https://schooloffreelancing.com/" aria-label="School Of Freelancing Home"><b><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></b>School Of Freelancing</a>
+    <ul class="links" id="links" role="list">
+      <li><a href="https://schooloffreelancing.com/freelancing-training" aria-current="true">Freelancing Training</a></li>
+      <li><a href="https://schooloffreelancing.com/project-support">Project Support</a></li>
+      <li><a href="https://schooloffreelancing.com/resource-center/testimonials">Testimonials</a></li>
+      <li><a href="https://schooloffreelancing.com/about-us">About Us</a></li>
+      <li><a href="https://schooloffreelancing.com/contact-us" class="cta">Contact Us</a></li>
+    </ul>
+    <button class="burger" id="burger" type="button" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><span aria-hidden="true">&#9776;</span></button>
+  </div>
+</nav>
+<header><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol role="list">
+<li><a href="https://schooloffreelancing.com/">Home</a></li>
+<li><a href="https://schooloffreelancing.com/freelancing-training">All Training</a></li>
+<li><a href="/freelancing-training/linux-freelancing-training">Linux Freelancing Training</a></li>
+<li><span aria-current="page">Session 03</span></li>
+</ol>
+</nav>
+<h1>Freelancer.com profile setup</h1>
+<p class="meta">Session 3. Two hours at most, with hands-on training, independent research and mentor assessment.</p>
+</div></header>
+<div class="progressbar"><div class="wrap"><progress id="prog" max="6" value="0" aria-label="Task progress"></progress><span class="count" id="count" aria-live="polite">0 of 6 tasks done</span></div></div>
+<main class="wrap">
+<h2>What you will learn</h2>
+<p>By the end of this session, eligible learners should understand how to:</p>
+<ol class="goals">
+<li>Research Freelancer.com's platform requirements, eligibility rules and policies.</li>
+<li>Navigate the platform and identify its important features.</li>
+<li>Prepare accurate, professional freelancer profile content.</li>
+<li>Present technical skills and project experience clearly.</li>
+<li>Build technical portfolio case studies based on practical Linux and infrastructure work.</li>
+<li>Evaluate freelancer profiles and client project listings.</li>
+<li>Analyze project requirements and prepare a professional sample bid.</li>
+<li>Apply responsible, secure and policy-compliant marketplace practices.</li>
+</ol>
+<p><strong>Eligibility note:</strong> Learners must meet the platform's current age, account and eligibility requirements. Anyone who is not eligible to create or independently manage an account must use instructor-provided screenshots, demonstrations and offline case studies. Do not use another person's account or credentials, misrepresent identity or experience, or attempt to bypass platform requirements.</p>
+<h2>Session tasks</h2>
+<section class="task" id="task-1" aria-labelledby="t1">
+<span class="num" aria-hidden="true">1</span>
+<div><h3 id="t1"><span class="vh">Task 1: </span>Freelancer.com Platform Requirements and Policies</h3>
+<p><strong>Objective:</strong> Understand the platform's requirements before preparing or managing a marketplace profile.</p>
+<p>Research:</p>
+<ol>
+<li>Freelancer.com account eligibility requirements.</li>
+<li>Registration and identity-verification policies.</li>
+<li>Profile accuracy and professional representation.</li>
+<li>Platform fees and relevant membership conditions.</li>
+<li>Project bidding and communication rules.</li>
+<li>Prohibited services and restricted activities.</li>
+<li>Copyright, intellectual-property and portfolio ownership requirements.</li>
+<li>Dispute, refund and project-delivery policies.</li>
+<li>Account security and safe communication practices.</li>
+<li>Rules against misleading claims, fake reviews and fabricated work history.</li>
+</ol>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Prepare a platform policy research document.</li>
+<li>Explain the eligibility and verification requirements.</li>
+<li>Identify at least five marketplace practices that could put an account or project at risk.</li>
+<li>Explain how to present skills and experience honestly.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="1"> Task 1 done</label></div>
+</section>
+<section class="task" id="task-2" aria-labelledby="t2">
+<span class="num" aria-hidden="true">2</span>
+<div><h3 id="t2"><span class="vh">Task 2: </span>Freelancer.com Platform Navigation</h3>
+<p><strong>Objective:</strong> Understand the platform interface and the workflow used by freelancers and clients.</p>
+<p>Research and identify at least ten relevant sections or features, such as:</p>
+<ol>
+<li>Dashboard.</li>
+<li>Profile.</li>
+<li>Browse or search projects.</li>
+<li>Project details and requirements.</li>
+<li>Bidding or proposal workflow.</li>
+<li>Portfolio.</li>
+<li>Skills and experience.</li>
+<li>Messages and project communication.</li>
+<li>Reviews and feedback.</li>
+<li>Payments and project milestones.</li>
+<li>Account settings and security.</li>
+<li>Help and dispute resources.</li>
+</ol>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Prepare a navigation worksheet covering at least ten features.</li>
+<li>Explain the purpose of each feature.</li>
+<li>Document a typical project discovery-to-delivery workflow.</li>
+<li>Use instructor-provided material if independent platform access is not permitted.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="2"> Task 2 done</label></div>
+</section>
+<section class="task" id="task-3" aria-labelledby="t3">
+<span class="num" aria-hidden="true">3</span>
+<div><h3 id="t3"><span class="vh">Task 3: </span>Professional Freelancer Profile Preparation</h3>
+<p><strong>Objective:</strong> Draft a clear and credible professional profile that accurately represents technical capabilities.</p>
+<p>Prepare the following profile components:</p>
+<ol>
+<li>Professional headline.</li>
+<li>Overview or profile summary.</li>
+<li>Technical skills.</li>
+<li>Relevant training and education.</li>
+<li>Genuine work or project experience.</li>
+<li>Portfolio references.</li>
+<li>Service scope and deliverables.</li>
+<li>Professional communication approach.</li>
+</ol>
+<p><strong>Profile-writing requirements:</strong></p>
+<ul>
+<li>Use specific and verifiable technical language.</li>
+<li>Explain what services can be delivered.</li>
+<li>Avoid unsupported claims, fabricated experience, fake credentials or guaranteed outcomes.</li>
+<li>Distinguish completed work from practice projects and demonstrations.</li>
+<li>Use clear English and proofread the final draft.</li>
+</ul>
+<p><strong>Practical Deliverable:</strong> A complete profile-content draft for mentor review. This is a draft, not an instruction to create an account where the learner is ineligible.</p>
+<label class="done"><input type="checkbox" data-task="3"> Task 3 done</label></div>
+</section>
+<section class="task" id="task-4" aria-labelledby="t4">
+<span class="num" aria-hidden="true">4</span>
+<div><h3 id="t4"><span class="vh">Task 4: </span>Technical Portfolio Development</h3>
+<p><strong>Objective:</strong> Prepare evidence-based portfolio case studies that demonstrate practical technical knowledge.</p>
+<p>Create at least two technical portfolio project drafts based on work covered in earlier training, including Session 01.</p>
+<p>Each case study should contain:</p>
+<ol>
+<li>Project title.</li>
+<li>Project objective.</li>
+<li>Client or user problem being addressed (use a fictional or anonymized scenario).</li>
+<li>Technical environment.</li>
+<li>Tools and technologies used.</li>
+<li>Implementation summary.</li>
+<li>Verification and testing.</li>
+<li>Challenges and resolutions.</li>
+<li>Outcome and limitations.</li>
+<li>Security and privacy review.</li>
+</ol>
+<p><strong>Suggested project themes:</strong></p>
+<ul>
+<li>Ubuntu Linux installation and server fundamentals.</li>
+<li>Ubuntu cloud server deployment and initial configuration.</li>
+<li>Linux service configuration and troubleshooting.</li>
+<li>Basic server administration and verification.</li>
+</ul>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>At least two complete portfolio case-study drafts.</li>
+<li>Relevant screenshots or diagrams using a test environment.</li>
+<li>A short explanation of what each project demonstrates.</li>
+</ul>
+<p>Do not include passwords, private keys, access tokens, private IP information where sensitive, client data or screenshots from systems without authorization. Clearly label practice work as a lab or demonstration project.</p>
+<label class="done"><input type="checkbox" data-task="4"> Task 4 done</label></div>
+</section>
+<section class="task" id="task-5" aria-labelledby="t5">
+<span class="num" aria-hidden="true">5</span>
+<div><h3 id="t5"><span class="vh">Task 5: </span>Freelancer and Client Profile Research</h3>
+<p><strong>Objective:</strong> Learn how to evaluate marketplace profiles and understand how freelancers present services and how clients describe their needs.</p>
+<p><strong>Part A — Freelancer Case Studies</strong></p>
+<p>Review three freelancer profiles using instructor-provided examples or publicly available information where permitted.</p>
+<p>For each profile, assess:</p>
+<ul>
+<li>Headline and service positioning.</li>
+<li>Profile overview.</li>
+<li>Technical skills.</li>
+<li>Portfolio evidence.</li>
+<li>Clarity and professionalism.</li>
+<li>Credibility and accuracy of claims.</li>
+</ul>
+<p><strong>Part B — Client Case Studies</strong></p>
+<p>Review two client or project examples using instructor-provided materials or publicly available listings where permitted.</p>
+<p>For each example, identify:</p>
+<ul>
+<li>Client's stated requirement.</li>
+<li>Project scope.</li>
+<li>Required skills.</li>
+<li>Expected deliverables.</li>
+<li>Missing or unclear information.</li>
+<li>Potential technical risks.</li>
+<li>Questions that should be clarified before accepting work.</li>
+</ul>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Three freelancer profile case studies.</li>
+<li>Two client/project case studies.</li>
+<li>A short comparison of effective and ineffective profile presentation.</li>
+<li>A list of questions to clarify project scope.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="5"> Task 5 done</label></div>
+</section>
+<section class="task" id="task-6" aria-labelledby="t6">
+<span class="num" aria-hidden="true">6</span>
+<div><h3 id="t6"><span class="vh">Task 6: </span>Project Analysis and Sample Bid Preparation</h3>
+<p><strong>Objective:</strong> Practice interpreting a technical project brief and preparing a professional, realistic response.</p>
+<p>Use an instructor-provided or fictional project brief related to Linux, cloud infrastructure or IT support.</p>
+<p>Analyze:</p>
+<ol>
+<li>Client's problem.</li>
+<li>Required technical skills.</li>
+<li>Scope of work.</li>
+<li>Deliverables.</li>
+<li>Dependencies and access requirements.</li>
+<li>Security and authorization considerations.</li>
+<li>Estimated work stages.</li>
+<li>Risks, assumptions and exclusions.</li>
+<li>Verification and handover requirements.</li>
+</ol>
+<p><strong>Prepare one sample bid containing:</strong></p>
+<ul>
+<li>A professional opening.</li>
+<li>A concise understanding of the client's problem.</li>
+<li>Relevant, truthful experience or lab evidence.</li>
+<li>Proposed approach and work stages.</li>
+<li>Deliverables.</li>
+<li>Clarifying questions.</li>
+<li>Assumptions and limitations.</li>
+<li>A professional closing.</li>
+</ul>
+<p><strong>Practical Deliverable:</strong> One complete sample bid for mentor assessment.</p>
+<p>The sample bid is a learning exercise. Do not submit proposals or communicate with clients through a marketplace account unless the learner is eligible and authorized to do so.</p>
+<label class="done"><input type="checkbox" data-task="6"> Task 6 done</label></div>
+</section>
+<h2>Mentor assessment</h2>
+<p>At the end of the session, the mentor will evaluate the learner's understanding and submitted work.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Assessment Area</th>
+<th>Expected Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marketplace Policy</td>
+<td>Policy research report</td>
+</tr>
+<tr>
+<td>Eligibility Knowledge</td>
+<td>Correct explanation of platform requirements</td>
+</tr>
+<tr>
+<td>Platform Navigation</td>
+<td>Navigation worksheet covering at least ten sections or features</td>
+</tr>
+<tr>
+<td>Professional Profile</td>
+<td>Complete profile-content draft</td>
+</tr>
+<tr>
+<td>Technical Portfolio</td>
+<td>At least two documented projects</td>
+</tr>
+<tr>
+<td>Freelancer Research</td>
+<td>Three freelancer profile case studies</td>
+</tr>
+<tr>
+<td>Client Research</td>
+<td>Two client profile or project case studies</td>
+</tr>
+<tr>
+<td>Project Analysis</td>
+<td>Completed project requirements report</td>
+</tr>
+<tr>
+<td>Bid Preparation</td>
+<td>One complete sample project bid</td>
+</tr>
+<tr>
+<td>Security Awareness</td>
+<td>Portfolio and policy security review</td>
+</tr>
+<tr>
+<td>Professional Conduct</td>
+<td>Accurate, evidence-based communication</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Independent Research:</strong> Learners should review assigned reference materials and prepare initial notes before the live session. Extended portfolio documentation, profile drafting and case-study research can be completed as follow-up practice without exceeding the two-hour live session limit.</p>
+<h3>Assessment checklist</h3>
+<ul class="checklist" role="list"><li><label><input type="checkbox" data-check="1"> Learner understands platform eligibility and policy requirements.</label></li><li><label><input type="checkbox" data-check="2"> Learner can identify at least ten platform features.</label></li><li><label><input type="checkbox" data-check="3"> Professional profile draft is complete and accurate.</label></li><li><label><input type="checkbox" data-check="4"> At least two technical portfolio case studies are documented.</label></li><li><label><input type="checkbox" data-check="5"> Three freelancer profile case studies are completed.</label></li><li><label><input type="checkbox" data-check="6"> Two client or project case studies are completed.</label></li><li><label><input type="checkbox" data-check="7"> Project requirements and risks are analyzed.</label></li><li><label><input type="checkbox" data-check="8"> One sample bid is prepared.</label></li><li><label><input type="checkbox" data-check="9"> Security, privacy and authorization requirements are addressed.</label></li><li><label><input type="checkbox" data-check="10"> Learner can explain why truthful profile information matters.</label></li></ul>
+
+<h2>Two-hour session schedule</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th style="text-align: right;">Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task 01 — Platform Requirements and Policies</td>
+<td style="text-align: right;">15 Minutes</td>
+</tr>
+<tr>
+<td>Task 02 — Platform Navigation</td>
+<td style="text-align: right;">15 Minutes</td>
+</tr>
+<tr>
+<td>Task 03 — Professional Profile Preparation</td>
+<td style="text-align: right;">20 Minutes</td>
+</tr>
+<tr>
+<td>Task 04 — Technical Portfolio Development</td>
+<td style="text-align: right;">25 Minutes</td>
+</tr>
+<tr>
+<td>Task 05 — Freelancer and Client Case Studies</td>
+<td style="text-align: right;">20 Minutes</td>
+</tr>
+<tr>
+<td>Task 06 — Project Analysis and Sample Bid</td>
+<td style="text-align: right;">15 Minutes</td>
+</tr>
+<tr>
+<td>Mentor Review and Feedback</td>
+<td style="text-align: right;">10 Minutes</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>120 Minutes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Session completion criteria</h2>
+<p>The learner must submit:</p>
+<ol>
+<li>Freelancer.com platform policy research document.</li>
+<li>Platform navigation worksheet covering at least ten features.</li>
+<li>Professional freelancer profile-content draft.</li>
+<li>At least two technical portfolio case studies.</li>
+<li>Three freelancer profile case studies.</li>
+<li>Two client or project case studies.</li>
+<li>Project requirements and risk analysis.</li>
+<li>One complete sample bid.</li>
+<li>Security and professional conduct review.</li>
+</ol>
+<p><strong>Completion Standard:</strong> The learner must demonstrate an understanding of marketplace requirements, professional profile preparation, technical portfolio presentation, project analysis and proposal writing. All work must be truthful, appropriately sourced and compliant with applicable platform eligibility requirements.</p>
+<div class="next">
+<p>Finish all tasks and pass your mentor’s review before you start Session 4: YouTube Channel Setup.</p>
+<a href="/freelancing-training/linux-freelancing-training/session-04/">Open Session 4</a>
+</div>
+</main>
+<footer id="site-footer">
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <a href="/" class="logo"><b><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"></path></svg></b>School Of Freelancing</a>
+          <p style="margin-top:16px">Linux &amp; AI-native training for freelancers and elite professional support for businesses. Founded in <time datetime="2015-02-02">2015</time> by <strong><a href="https://www.linkedin.com/in/anythinglinux/" target="_blank" rel="author noopener noreferrer">Karim (Masum)</a></strong>, Government-Verified Freelancer (Bangladesh).</p>
+          <div class="soc">
+            <a href="https://www.facebook.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">Facebook</a> <a href="https://www.linkedin.com/company/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">LinkedIn</a> <a href="https://www.youtube.com/@SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">YouTube</a> <a href="https://x.com/SchoolOfFreelan" target="_blank" rel="me noopener noreferrer">X</a> <a rel="me noopener noreferrer" href="https://mastodon.social/@schooloffreelancing" target="_blank">Mastodon</a> <a href="https://github.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">GitHub</a> <a href="https://gitlab.com/AnythingLinux/school-of-freelancing" target="_blank" rel="me noopener noreferrer">GitLab</a>
+          </div>
+        </div>
+        <nav aria-label="Footer: Freelancing Training">
+          <h3>Freelancing Training</h3>
+          <ul>
+            <li><a href="/freelancing-training/hermes-agent-training">Hermes Agent Training</a></li>
+            <li><a href="/freelancing-training/fusionpbx-training">FusionPBX VoIP Training</a></li>
+            <li><a href="/freelancing-training/telnyx-sms-api-training">Telnyx SMS API Training</a></li>
+            <li><a href="/freelancing-training/openai-training">OpenAI Developer Training</a></li>
+            <li><a href="/freelancing-training/claude-training">Claude Developer Training</a></li>
+            <li><a href="/freelancing-training/twilio-sms-api-training">Twilio Developer Training</a></li>
+            <li><a href="/freelancing-training">View All Training</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Project Support">
+          <h3>Project Support</h3>
+          <ul>
+            <li><a href="/project-support/telnyx-voip-setup">Telnyx SIP Trunking</a></li>
+            <li><a href="/project-support/odysseus-ai-setup">Odysseus AI Support</a></li>
+            <li><a href="/project-support/linux-server-support">Linux Server Support</a></li>
+            <li><a href="/project-support/ubuntu-linux-support">Ubuntu Linux Support</a></li>
+            <li><a href="/project-support/voice-ai-agent-setup">Voice AI Agent Setup</a></li>
+            <li><a href="/project-support/goautodial-voip-setup">GOautodial VoIP Support</a></li>
+            <li><a href="/project-support">View All Support</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Legal and Resources">
+          <h3>Legal &amp; Resources</h3>
+          <ul>
+            <li><a href="/resource-center/faqs">FAQs</a></li>
+            <li><a href="/locations">Locations</a></li>
+            <li><a href="/legal/refund-policy">Refund Policy</a></li>
+            <li><a href="/legal/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/resource-center">Resource Center</a></li>
+            <li><a href="/legal/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/legal/credential-verification">Credential Verification</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copy">© <time datetime="2015">2015</time>-<time datetime="2027">2027</time> by School Of Freelancing.</p>
+    </div>
+  </footer>
+<script>
+(function(){
+var burger=document.getElementById('burger'),links=document.getElementById('links');
+function closeMenu(){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+burger.addEventListener('click',function(){burger.setAttribute('aria-expanded',String(links.classList.toggle('open')))});
+links.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();burger.focus()}});
+var boxes=[].slice.call(document.querySelectorAll('[data-task]')),bar=document.getElementById('prog'),count=document.getElementById('count'),KEY='sof-session-03',saved=[];
+try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function update(){var d=boxes.filter(function(b){return b.checked}).map(function(b){return b.dataset.task});bar.value=d.length;count.textContent=d.length+' of '+boxes.length+' tasks done';try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+boxes.forEach(function(b){b.checked=saved.indexOf&&saved.indexOf(b.dataset.task)>-1;b.addEventListener('change',update)});
+update();
+var checks=[].slice.call(document.querySelectorAll('[data-check]')),CK='sof-session-03-checklist',ticked=[];
+try{ticked=JSON.parse(localStorage.getItem(CK))||[]}catch(e){}
+checks.forEach(function(c){c.checked=ticked.indexOf&&ticked.indexOf(c.dataset.check)>-1;c.addEventListener('change',function(){try{localStorage.setItem(CK,JSON.stringify(checks.filter(function(x){return x.checked}).map(function(x){return x.dataset.check})))}catch(e){}})});
+})();
+</script>
+</body>
+</html>

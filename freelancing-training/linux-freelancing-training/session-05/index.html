@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 5: GitHub and LinkedIn Account Setup | School Of Freelancing</title>
+<meta name="description" content="Session 5 of Linux freelancing training: Git and SSH on Ubuntu, pushing a repository to GitHub, and preparing a LinkedIn profile.">
+<link rel="canonical" href="https://schooloffreelancing.com/freelancing-training/linux-freelancing-training/session-05/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ECEFF2;--ink:#0C1118;--cobalt:#1F3BFF;--green:#2BD576;--muted:#475160;--line:#C3CAD2;--mono:ui-monospace,'Ubuntu Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.6 'Ubuntu',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(860px,100% - 40px);margin-inline:auto}
+a{color:var(--cobalt);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{background:var(--cobalt);color:#fff;padding:56px 0 64px}
+header a,header :focus-visible{color:#fff;outline-color:#fff}
+.crumbs{font-size:.95rem;margin-bottom:34px}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px}
+.crumbs li+li::before{content:"/" / "";margin-right:10px;opacity:.7}
+.crumbs a{display:inline-block;padding:4px 0;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs [aria-current]{display:inline-block;padding:4px 0;font-weight:700}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:12em}
+.meta{margin-top:18px;font-size:1.15rem}
+.term{margin-top:40px;background:var(--ink);border-radius:10px;padding:24px}
+.term label{display:block;font-weight:700;margin-bottom:8px}
+.term input{width:100%;max-width:320px;font:1rem var(--mono);padding:11px 12px;border:1px solid #6B7889;border-radius:6px;background:#18202A;color:#fff}
+.term input::placeholder{color:#9AA6B6}
+.cmd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;font:clamp(1.05rem,3.4vw,1.6rem)/1.4 var(--mono);color:var(--green)}
+.cmd code::before{content:"$ " / "";color:#9AA6B6}
+button{font-family:inherit;font-size:.95rem;font-weight:700;padding:11px 18px;border-radius:6px;border:2px solid #fff;background:#fff;color:var(--ink);cursor:pointer}
+.hint{font-size:.95rem;color:#C9D1DB;margin-top:10px}
+.progressbar{position:sticky;top:72px;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.progressbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+progress{flex:1;height:10px;appearance:none;border:0;background:var(--paper);border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--paper)}
+progress::-webkit-progress-value{background:var(--cobalt);transition:width .25s}
+progress::-moz-progress-bar{background:var(--cobalt)}
+.count{font-weight:700;white-space:nowrap}
+main{padding:56px 0 72px}
+main h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:56px 0 20px}
+main h2:first-child{margin-top:0}
+.goals{padding-left:22px}
+.goals li,.assess li{margin-bottom:6px}
+.task{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-top:2px solid var(--ink)}
+.num{font-size:3.2rem;font-weight:800;line-height:1;color:var(--cobalt)}
+.task h3{font-size:1.4rem;margin-bottom:12px}
+.task ul{padding-left:20px}
+.task li{margin-bottom:8px;max-width:68ch}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--cobalt)}
+.task:has(:checked) .num{color:#137A43}
+.assess{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 24px 18px 48px}
+.next{margin-top:24px}
+.next p{margin-bottom:20px}
+.next a{display:inline-block;background:var(--cobalt);color:#fff;font-weight:700;padding:13px 22px;border-radius:6px;text-decoration:none}
+.next a:hover{background:var(--ink)}
+#site-footer :focus-visible{outline-color:#fff}
+@media(max-width:560px){.task{grid-template-columns:36px 1fr;gap:10px}.num{font-size:2.2rem}.term{padding:18px}.cmd code{flex-basis:100%;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* site menu and footer */
+ul[role=list],#site-footer ul{list-style:none}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap,#site-footer .wrap{width:min(1160px,100% - 48px)}
+.nav a,#site-footer a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;white-space:nowrap}
+.logo b{width:34px;height:34px;border-radius:6px;background:var(--cobalt);display:grid;place-items:center;flex:none}
+.logo svg{width:18px;height:18px;fill:#fff}
+.links{display:flex;gap:6px;align-items:center}
+.links a{display:block;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.97rem}
+.nav .links a:hover{background:var(--ink);color:#fff}
+.nav .links a[aria-current]{background:#DEE3E8}
+.nav .links a[aria-current]:hover{background:var(--ink)}
+.nav .links a.cta{margin-left:8px;padding:11px 22px;background:var(--cobalt);color:#fff}
+.nav .links a.cta:hover{background:var(--ink)}
+.burger{display:none;width:46px;height:46px;padding:0;border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font-size:1.2rem}
+.burger[aria-expanded=true]{background:var(--ink);color:#fff}
+#site-footer{background:var(--ink);color:#C9D1DB;padding:64px 0 32px;border-top:1px solid #2A3440}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px}
+.fg p{font-size:.95rem;margin-bottom:14px}
+.fg h3{color:#fff;font-size:1.05rem;margin-bottom:16px}
+.fg li a{display:inline-block;padding:4px 0;font-size:.95rem}
+#site-footer .logo,#site-footer strong,#site-footer a:hover{color:#fff}
+#site-footer p a{text-decoration:underline;text-underline-offset:3px}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.soc a{padding:7px 13px;border-radius:4px;border:1px solid #3A4552;font-size:.85rem}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid #2A3440;font-size:.88rem}
+@media(max-width:1000px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;padding:10px 16px 16px;box-shadow:0 18px 30px rgba(12,17,24,.16)}
+.links.open{display:flex}.burger{display:block}
+.nav .links a.cta{margin:8px 0 0;text-align:center}
+}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+@media(max-width:360px){.logo{font-size:.95rem}}
+
+/* session 2 content */
+main h3{font-size:1.4rem;margin:32px 0 14px}
+.task h3{margin-top:0}
+.task p{margin:14px 0 8px;max-width:68ch}
+.task ol,.goals{padding-left:22px}
+main>p{margin:12px 0;max-width:68ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+th{background:#DEE3E8}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.task .num{font-size:2.6rem}
+.checklist input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--cobalt)}
+.task>div{min-width:0}
+h4{font-size:1.15rem;margin:24px 0 10px}
+pre{background:var(--ink);color:#fff;border-radius:8px;padding:14px 16px;margin:10px 0;overflow-x:auto;font:.95rem/1.6 var(--mono)}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+:not(pre)>code{background:#DEE3E8;border-radius:4px;padding:1px 5px}
+</style>
+</head>
+<body>
+<nav class="nav" id="site-nav" aria-label="Main navigation">
+  <div class="wrap bar">
+    <a class="logo" href="https://schooloffreelancing.com/" aria-label="School Of Freelancing Home"><b><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></b>School Of Freelancing</a>
+    <ul class="links" id="links" role="list">
+      <li><a href="https://schooloffreelancing.com/freelancing-training" aria-current="true">Freelancing Training</a></li>
+      <li><a href="https://schooloffreelancing.com/project-support">Project Support</a></li>
+      <li><a href="https://schooloffreelancing.com/resource-center/testimonials">Testimonials</a></li>
+      <li><a href="https://schooloffreelancing.com/about-us">About Us</a></li>
+      <li><a href="https://schooloffreelancing.com/contact-us" class="cta">Contact Us</a></li>
+    </ul>
+    <button class="burger" id="burger" type="button" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><span aria-hidden="true">&#9776;</span></button>
+  </div>
+</nav>
+<header><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol role="list">
+<li><a href="https://schooloffreelancing.com/">Home</a></li>
+<li><a href="https://schooloffreelancing.com/freelancing-training">All Training</a></li>
+<li><a href="/freelancing-training/linux-freelancing-training">Linux Freelancing Training</a></li>
+<li><span aria-current="page">Session 05</span></li>
+</ol>
+</nav>
+<h1>GitHub and LinkedIn account setup</h1>
+<p class="meta">Session 5. Two hours at most, with hands-on training, independent research, an Ubuntu Desktop lab, profile planning and mentor assessment. Assumes Ubuntu Desktop Linux; verify installed OS and software versions before teaching.</p>
+</div></header>
+<div class="progressbar"><div class="wrap"><progress id="prog" max="6" value="0" aria-label="Task progress"></progress><span class="count" id="count" aria-live="polite">0 of 6 tasks done</span></div></div>
+<main class="wrap">
+<h2>What you will learn</h2>
+<p>By the end of this session, learners should understand how to:</p>
+<ol class="goals">
+<li>Understand GitHub and LinkedIn account eligibility and platform policies.</li>
+<li>Install and verify Git on Ubuntu Desktop.</li>
+<li>Configure Git's global identity and default branch.</li>
+<li>Generate and protect an Ed25519 SSH key.</li>
+<li>Add an SSH authentication key to GitHub and test the connection.</li>
+<li>Create a remote GitHub repository and push a local repository containing README.md.</li>
+<li>Apply GitHub repository documentation, visibility and security best practices.</li>
+<li>Prepare a professional LinkedIn profile draft.</li>
+<li>Understand LinkedIn identity-verification options, privacy and regional availability.</li>
+<li>Apply safe account, credential and identity-data practices.</li>
+</ol>
+<p><strong>Eligibility and account-use requirements</strong></p>
+<ul>
+<li>GitHub's Terms of Service state that users must be at least 13, subject to applicable local law and any additional terms.</li>
+<li>LinkedIn's User Agreement states a minimum age of 16. A higher minimum may apply where required by law.</li>
+<li>Learners who do not meet a platform's applicable eligibility requirements must not create or use an account. They must complete instructor-led demonstrations and offline exercises instead.</li>
+<li>Do not use another person's account, identity or credentials, and do not attempt to bypass age, identity or verification requirements.</li>
+<li>Never share passwords, recovery codes, authentication codes or private SSH keys with a mentor or another learner.</li>
+</ul>
+<h2>Session tasks</h2>
+<section class="task" id="task-1" aria-labelledby="t1">
+<span class="num" aria-hidden="true">1</span>
+<div><h3 id="t1"><span class="vh">Task 1: </span>GitHub Account Setup and Security</h3>
+<p><strong>Objective:</strong> Understand GitHub account setup, essential settings and safe account practices.</p>
+<p>Research:</p>
+<ol>
+<li>GitHub account eligibility and Terms of Service.</li>
+<li>Registration and email-confirmation requirements.</li>
+<li>Username selection and professional presentation.</li>
+<li>Account recovery and two-factor authentication (2FA).</li>
+<li>Public and private repository visibility.</li>
+<li>GitHub profile and security settings.</li>
+<li>SSH authentication and personal access token security.</li>
+<li>Acceptable-use and content policies.</li>
+<li>Phishing and suspicious account activity.</li>
+</ol>
+<p><strong>Practical Exercise — eligible learners only:</strong></p>
+<ul>
+<li>Create an account using their own accurate information.</li>
+<li>Complete required email confirmation.</li>
+<li>Review profile, security and recovery settings.</li>
+<li>Enable an appropriate supported 2FA method where available.</li>
+</ul>
+<p>Learners who are not eligible must use an instructor-led demonstration and worksheet. They must not create, borrow or operate an account.</p>
+<p><strong>Deliverables:</strong></p>
+<ul>
+<li>Account setup checklist or demonstration worksheet.</li>
+<li>Explanation of public versus private repositories.</li>
+<li>Account security checklist.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="1"> Task 1 done</label></div>
+</section>
+<section class="task" id="task-2" aria-labelledby="t2">
+<span class="num" aria-hidden="true">2</span>
+<div><h3 id="t2"><span class="vh">Task 2: </span>Install Git on Local Ubuntu Desktop Linux</h3>
+<p><strong>Objective:</strong> Install Git and verify that the local Ubuntu environment is ready for version control.</p>
+<p><strong>Step A — Inspect the environment</strong></p>
+<pre><code class="language-bash">lsb_release -a
+uname -a
+git --version
+</code></pre>
+<p>If Git is not installed, continue with installation.</p>
+<p><strong>Step B — Install Git and OpenSSH client</strong></p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install git openssh-client
+</code></pre>
+<p><strong>Step C — Verify installation</strong></p>
+<pre><code class="language-bash">git --version
+ssh -V
+command -v git
+command -v ssh
+</code></pre>
+<p><strong>Step D — Understand Git fundamentals</strong></p>
+<p>Research and explain:</p>
+<ul>
+<li>Version control.</li>
+<li>Repository.</li>
+<li>Working tree.</li>
+<li>Staging area.</li>
+<li>Commit.</li>
+<li>Branch.</li>
+<li>Remote repository.</li>
+<li>Push, pull and clone.</li>
+</ul>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Terminal output showing Git and SSH client versions.</li>
+<li>Short explanation of the Git workflow.</li>
+<li>Confirmation that normal Git work is performed from a non-root user account.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="2"> Task 2 done</label></div>
+</section>
+<section class="task" id="task-3" aria-labelledby="t3">
+<span class="num" aria-hidden="true">3</span>
+<div><h3 id="t3"><span class="vh">Task 3: </span>Configure Git Identity and Initialize SSH Authentication</h3>
+<p><strong>Objective:</strong> Configure Git and establish SSH authentication between Ubuntu Desktop and GitHub.</p>
+<h4>Step A — Configure Git identity and default branch</h4>
+<p>Replace the example values with the learner's own appropriate Git identity:</p>
+<pre><code class="language-bash">git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;your-email@example.com&quot;
+git config --global init.defaultBranch main
+</code></pre>
+<p>Verify:</p>
+<pre><code class="language-bash">git config --global --list
+git config --global user.name
+git config --global user.email
+git config --global init.defaultBranch
+</code></pre>
+<p><strong>Email privacy:</strong> Learners may use a GitHub-provided <code>noreply</code> email address to avoid exposing a personal email address in commit metadata. Use an address configured appropriately in the GitHub account.</p>
+<h4>Step B — Check for existing SSH keys</h4>
+<p>Before generating a key, inspect the SSH directory:</p>
+<pre><code class="language-bash">ls -la ~/.ssh
+</code></pre>
+<p>If an existing key pair is present, do not overwrite it. Use an appropriate existing key or, after mentor review, generate a separate key with a distinct filename.</p>
+<h4>Step C — Generate an Ed25519 SSH key</h4>
+<p>For a new key:</p>
+<pre><code class="language-bash">ssh-keygen -t ed25519 -C &quot;your-email@example.com&quot;
+</code></pre>
+<p>When prompted:</p>
+<ul>
+<li>Use the default file path only if it will not overwrite an existing key.</li>
+<li>Enter a strong passphrase.</li>
+<li>Confirm the passphrase.</li>
+</ul>
+<p>Do not use <code>-N ""</code> for this exercise because it creates a key without a passphrase.</p>
+<h4>Step D — Start the SSH agent and add the key</h4>
+<pre><code class="language-bash">eval &quot;$(ssh-agent -s)&quot;
+ssh-add ~/.ssh/id_ed25519
+</code></pre>
+<p>If a different filename was used, substitute the correct private-key filename.</p>
+<p>Verify:</p>
+<pre><code class="language-bash">ssh-add -l
+</code></pre>
+<h4>Step E — Display and copy the public key</h4>
+<pre><code class="language-bash">cat ~/.ssh/id_ed25519.pub
+</code></pre>
+<p>Copy the complete public-key line beginning with <code>ssh-ed25519</code>.</p>
+<p><strong>Security warning:</strong> Only the <code>.pub</code> public-key file may be added to GitHub. Never display, upload, email or share the private key (<code>~/.ssh/id_ed25519</code>).</p>
+<h4>Step F — Add the SSH key to GitHub</h4>
+<p>For an eligible GitHub account:</p>
+<ol>
+<li>Open GitHub account Settings.</li>
+<li>Open <strong>SSH and GPG keys</strong>.</li>
+<li>Select <strong>New SSH key</strong>.</li>
+<li>Enter a descriptive title, such as <code>Ubuntu Desktop</code>.</li>
+<li>Select <strong>Authentication Key</strong> as the key type.</li>
+<li>Paste the public key into the Key field.</li>
+<li>Select <strong>Add SSH key</strong> and complete any required account confirmation.</li>
+</ol>
+<h4>Step G — Test the SSH connection</h4>
+<pre><code class="language-bash">ssh -T git@github.com
+</code></pre>
+<p>On the first connection, SSH may ask whether to trust GitHub's host key. Do not accept a fingerprint blindly. Compare it with GitHub's published SSH key fingerprints; if it matches, confirm the connection.</p>
+<p>A successful authentication message identifies the GitHub username and explains that GitHub does not provide shell access. GitHub documents that this test may return exit status 1 even when authentication succeeds; judge success by the message, not the exit status alone.</p>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Git global configuration verification.</li>
+<li>Evidence that an Ed25519 key was generated or an existing suitable key was selected.</li>
+<li>Evidence that the SSH agent has the key loaded.</li>
+<li>Confirmation that the public key was added to an eligible learner's GitHub account.</li>
+<li>Successful SSH authentication test, or instructor-led demonstration.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="3"> Task 3 done</label></div>
+</section>
+<section class="task" id="task-4" aria-labelledby="t4">
+<span class="num" aria-hidden="true">4</span>
+<div><h3 id="t4"><span class="vh">Task 4: </span>Create a Local Repository and Push It to GitHub</h3>
+<p><strong>Objective:</strong> Create a local Git repository, commit README.md and push the repository to GitHub using SSH.</p>
+<h4>Step A — Create an empty remote repository</h4>
+<p>For an eligible GitHub account:</p>
+<ol>
+<li>Open GitHub's <strong>New repository</strong> page.</li>
+<li>Enter a repository name, for example <code>my-project</code>.</li>
+<li>Choose Public or Private according to the exercise requirements.</li>
+<li>Leave <strong>Add a README file</strong> unchecked because the README will be created locally.</li>
+<li>Create the repository.</li>
+<li>Copy the SSH remote URL shown by GitHub.</li>
+</ol>
+<p>Example URL format:</p>
+<pre><code class="language-text">git@github.com:YOUR-USERNAME/my-project.git
+</code></pre>
+<h4>Step B — Create the local repository</h4>
+<p>Replace <code>my-project</code> with a suitable directory name. If the directory already exists and contains work, inspect it first and choose another directory rather than overwriting anything.</p>
+<pre><code class="language-bash">mkdir -p ~/my-project
+cd ~/my-project
+git init -b main
+</code></pre>
+<h4>Step C — Create README.md</h4>
+<pre><code class="language-bash">printf '# My Project\n\nA short description of this project.\n' &gt; README.md
+</code></pre>
+<p>Review:</p>
+<pre><code class="language-bash">cat README.md
+</code></pre>
+<h4>Step D — Stage and commit</h4>
+<pre><code class="language-bash">git status
+git add README.md
+git diff --cached
+git commit -m &quot;Initial commit with README.md&quot;
+</code></pre>
+<p>Review the commit:</p>
+<pre><code class="language-bash">git log -1 --oneline
+</code></pre>
+<h4>Step E — Add the GitHub remote</h4>
+<p>Replace <code>YOUR-USERNAME</code> and <code>my-project</code> with the actual GitHub username and repository name:</p>
+<pre><code class="language-bash">git remote add origin git@github.com:YOUR-USERNAME/my-project.git
+git remote -v
+</code></pre>
+<h4>Step F — Push to GitHub</h4>
+<pre><code class="language-bash">git push -u origin main
+</code></pre>
+<h4>Step G — Verify the remote repository</h4>
+<ol>
+<li>Open the repository page in a browser.</li>
+<li>Confirm that <code>README.md</code> is visible.</li>
+<li>Confirm that the initial commit appears in repository history.</li>
+<li>Confirm that the repository's default branch is <code>main</code>.</li>
+</ol>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Local project directory containing README.md.</li>
+<li>Successful initial Git commit.</li>
+<li>Correct SSH remote URL.</li>
+<li>Successful push to GitHub, or instructor-led demonstration.</li>
+<li>Repository verification checklist.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="4"> Task 4 done</label></div>
+</section>
+<section class="task" id="task-5" aria-labelledby="t5">
+<span class="num" aria-hidden="true">5</span>
+<div><h3 id="t5"><span class="vh">Task 5: </span>GitHub Repository and Profile Best Practices</h3>
+<p><strong>Objective:</strong> Learn how to present repositories clearly and maintain them responsibly.</p>
+<p>Research:</p>
+<ol>
+<li>Repository naming conventions.</li>
+<li>README.md structure and purpose.</li>
+<li>Repository descriptions and topics.</li>
+<li>Public versus private repository decisions.</li>
+<li><code>.gitignore</code> and files that should not be committed.</li>
+<li>Commit message quality.</li>
+<li>Branch and change-management basics.</li>
+<li>License selection and open-source reuse.</li>
+<li>Secret handling and repository security.</li>
+<li>Repository documentation and maintenance.</li>
+</ol>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Improve the local README with a project description, purpose, prerequisites and basic usage.</li>
+<li>Prepare a suitable repository description.</li>
+<li>Identify files and credentials that must never be committed.</li>
+<li>Explain when a repository should remain private.</li>
+<li>Prepare a GitHub profile improvement checklist.</li>
+</ul>
+<p><strong>Important:</strong> Never commit passwords, private SSH keys, API tokens, <code>.env</code> secrets, personal data or confidential client files. If a secret is committed, deleting it in a later commit does not make it safe; revoke or rotate the exposed credential.</p>
+<label class="done"><input type="checkbox" data-task="5"> Task 5 done</label></div>
+</section>
+<section class="task" id="task-6" aria-labelledby="t6">
+<span class="num" aria-hidden="true">6</span>
+<div><h3 id="t6"><span class="vh">Task 6: </span>LinkedIn Account Eligibility, Setup and Verification</h3>
+<p><strong>Objective:</strong> Understand LinkedIn's account requirements and prepare a professional profile using accurate information.</p>
+<h4>Part A — Eligibility and platform policy research</h4>
+<p>Research:</p>
+<ol>
+<li>LinkedIn User Agreement and minimum-age requirements.</li>
+<li>Account registration requirements.</li>
+<li>Real-name and single-account expectations.</li>
+<li>Email and phone confirmation where requested.</li>
+<li>Profile accuracy and professional representation.</li>
+<li>Account security and recovery.</li>
+<li>Privacy and profile visibility controls.</li>
+<li>Identity-verification options and regional availability.</li>
+<li>Professional conduct and prohibited misleading activity.</li>
+<li>Phishing and fraudulent verification requests.</li>
+</ol>
+<p><strong>Eligibility requirement:</strong> LinkedIn's User Agreement states a minimum age of 16, and a higher age may apply where required by law. Learners who do not meet the applicable minimum age must not register or use an account. They should complete the profile exercise as an offline draft.</p>
+<h4>Part B — LinkedIn account setup</h4>
+<p>Only learners who meet the applicable eligibility requirements may perform account registration.</p>
+<ol>
+<li>Visit LinkedIn's official website.</li>
+<li>Select the registration option.</li>
+<li>Enter the learner's own accurate information.</li>
+<li>Use an email address they control.</li>
+<li>Complete the verification step requested by LinkedIn.</li>
+<li>Review account and privacy settings.</li>
+<li>Enable available account-security protections.</li>
+<li>Review profile visibility and public-profile settings.</li>
+</ol>
+<p>Do not use false names, another person's email address or identity, borrowed accounts or workarounds for eligibility checks.</p>
+<h4>Part C — Professional LinkedIn profile preparation</h4>
+<p>Prepare a profile draft containing:</p>
+<ol>
+<li>Professional name.</li>
+<li>Professional headline.</li>
+<li>About section.</li>
+<li>Technical skills.</li>
+<li>Education and training.</li>
+<li>Genuine project experience.</li>
+<li>GitHub profile link, where appropriate.</li>
+<li>Portfolio or project links.</li>
+<li>Relevant certifications, if genuinely earned.</li>
+<li>Professional interests and career direction.</li>
+</ol>
+<p><strong>Suggested profile positioning for the exercise:</strong></p>
+<p>Linux System Administration | Ubuntu | Git and GitHub | Cloud Infrastructure | Open-Source Technologies</p>
+<p>Learners must adapt the wording to their actual skills and experience. Do not claim professional experience, certifications or completed client projects that they do not have.</p>
+<h4>Part D — LinkedIn identity verification</h4>
+<p>LinkedIn may offer identity or workplace/education verification options depending on account, country, provider and eligibility. Verification is not universally available or necessarily required for every account.</p>
+<p>Research and document:</p>
+<ul>
+<li>Which verification options LinkedIn currently offers in the learner's region.</li>
+<li>Which provider or method LinkedIn presents, if any.</li>
+<li>What information the provider says it collects.</li>
+<li>How to access the official verification flow from LinkedIn.</li>
+<li>How to review privacy information before proceeding.</li>
+<li>What to do if verification is unavailable or unsuccessful.</li>
+</ul>
+<p><strong>Safety and privacy requirements:</strong></p>
+<ul>
+<li>Never submit false identity information or another person's documents.</li>
+<li>Never alter documents to pass verification.</li>
+<li>Never send identity documents to a mentor or another learner.</li>
+<li>Do not share verification codes, passwords or recovery codes.</li>
+<li>Do not use unofficial verification services.</li>
+<li>If a learner is not eligible or the option is unavailable, complete a written research exercise instead.</li>
+</ul>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>LinkedIn eligibility and policy research worksheet.</li>
+<li>Professional headline and About-section draft.</li>
+<li>Skills and project evidence list.</li>
+<li>Privacy and security checklist.</li>
+<li>Verification-options research report. Do not collect identity documents or sensitive verification data for assessment.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="6"> Task 6 done</label></div>
+</section>
+<h2>Mentor assessment</h2>
+<p>The mentor evaluates technical understanding, safe account practices and the quality of submitted work. Account credentials, private keys and identity documents must never be requested as assessment evidence.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Assessment Area</th>
+<th>Evaluation Criteria</th>
+<th style="text-align: right;">Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Requirements</td>
+<td>Understands eligibility, account setup and security</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Ubuntu Git Installation</td>
+<td>Installs and verifies Git and OpenSSH client</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Git Configuration</td>
+<td>Configures and verifies global identity and default branch</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>SSH Authentication</td>
+<td>Handles an Ed25519 key safely and explains public/private key separation</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Repository Workflow</td>
+<td>Initializes, commits and pushes a local README repository</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Repository Best Practices</td>
+<td>Explains README, visibility, <code>.gitignore</code> and secret protection</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>LinkedIn Requirements</td>
+<td>Understands age, account and verification policies</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>LinkedIn Profile Draft</td>
+<td>Prepares accurate headline, About section and skills</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Privacy and Security</td>
+<td>Demonstrates safe account and identity-data practices</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Assessment checklist</h3>
+<ul class="checklist" role="list"><li><label><input type="checkbox" data-check="1"> Learner understands GitHub account eligibility and policies.</label></li><li><label><input type="checkbox" data-check="2"> Git is installed and its version is verified.</label></li><li><label><input type="checkbox" data-check="3"> OpenSSH client is available.</label></li><li><label><input type="checkbox" data-check="4"> Git global identity and default branch are configured.</label></li><li><label><input type="checkbox" data-check="5"> Existing SSH keys were inspected before generating a new key.</label></li><li><label><input type="checkbox" data-check="6"> Ed25519 SSH key is protected with a passphrase.</label></li><li><label><input type="checkbox" data-check="7"> Only the public SSH key is added to GitHub.</label></li><li><label><input type="checkbox" data-check="8"> SSH host fingerprint verification is understood.</label></li><li><label><input type="checkbox" data-check="9"> GitHub SSH authentication is tested or demonstrated.</label></li><li><label><input type="checkbox" data-check="10"> Local repository and README.md are created.</label></li><li><label><input type="checkbox" data-check="11"> Initial commit is created and reviewed.</label></li><li><label><input type="checkbox" data-check="12"> SSH remote is configured correctly.</label></li><li><label><input type="checkbox" data-check="13"> Push to the remote repository is verified or demonstrated.</label></li><li><label><input type="checkbox" data-check="14"> Learner understands repository visibility and secret protection.</label></li><li><label><input type="checkbox" data-check="15"> Learner understands LinkedIn's applicable minimum-age requirements.</label></li><li><label><input type="checkbox" data-check="16"> LinkedIn profile draft is accurate and professional.</label></li><li><label><input type="checkbox" data-check="17"> Identity-verification privacy and availability are understood.</label></li><li><label><input type="checkbox" data-check="18"> No passwords, private keys, authentication codes or identity documents are collected.</label></li></ul>
+
+<h2>Two-hour session schedule</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th style="text-align: right;">Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task 01 — GitHub Account Setup and Security</td>
+<td style="text-align: right;">10 Minutes</td>
+</tr>
+<tr>
+<td>Task 02 — Install Git on Ubuntu Desktop</td>
+<td style="text-align: right;">15 Minutes</td>
+</tr>
+<tr>
+<td>Task 03 — Git Identity and SSH Authentication</td>
+<td style="text-align: right;">25 Minutes</td>
+</tr>
+<tr>
+<td>Task 04 — Create Local Repository and Push to GitHub</td>
+<td style="text-align: right;">25 Minutes</td>
+</tr>
+<tr>
+<td>Task 05 — GitHub Repository and Profile Best Practices</td>
+<td style="text-align: right;">10 Minutes</td>
+</tr>
+<tr>
+<td>Task 06 — LinkedIn Setup, Profile and Verification Research</td>
+<td style="text-align: right;">25 Minutes</td>
+</tr>
+<tr>
+<td>Mentor Review and Feedback</td>
+<td style="text-align: right;">10 Minutes</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>120 Minutes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Session completion criteria</h2>
+<p>The learner must submit:</p>
+<ol>
+<li>GitHub account setup and security checklist, or instructor-demonstration worksheet.</li>
+<li>Git and OpenSSH installation verification output.</li>
+<li>Git global configuration verification output.</li>
+<li>SSH key setup and authentication worksheet.</li>
+<li>Local Git repository containing README.md.</li>
+<li>Initial commit verification.</li>
+<li>Remote repository configuration and push verification, or instructor-demonstration worksheet.</li>
+<li>GitHub repository best-practices checklist.</li>
+<li>LinkedIn eligibility and policy research worksheet.</li>
+<li>LinkedIn professional profile draft.</li>
+<li>LinkedIn verification-options and privacy research report.</li>
+</ol>
+<p><strong>Completion Standard:</strong> The learner must demonstrate a working understanding of local Git setup, SSH-based GitHub authentication, repository creation and remote push operations. The learner must also prepare an accurate LinkedIn profile draft and explain platform eligibility, privacy and verification requirements. Actual account creation and verification are only for learners who meet applicable platform requirements.</p>
+<div class="next">
+<p>Finish all tasks and pass your mentor’s review before you start Session 6: Social Discovery & Commerce</p>
+<a href="/freelancing-training/linux-freelancing-training/session-06/">Open Session 6</a>
+</div>
+</main>
+<footer id="site-footer">
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <a href="/" class="logo"><b><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"></path></svg></b>School Of Freelancing</a>
+          <p style="margin-top:16px">Linux &amp; AI-native training for freelancers and elite professional support for businesses. Founded in <time datetime="2015-02-02">2015</time> by <strong><a href="https://www.linkedin.com/in/anythinglinux/" target="_blank" rel="author noopener noreferrer">Karim (Masum)</a></strong>, Government-Verified Freelancer.</p>
+          <div class="soc">
+            <a href="https://www.facebook.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">Facebook</a> <a href="https://www.linkedin.com/company/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">LinkedIn</a> <a href="https://www.youtube.com/@SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">YouTube</a> <a href="https://x.com/SchoolOfFreelan" target="_blank" rel="me noopener noreferrer">X</a> <a rel="me noopener noreferrer" href="https://mastodon.social/@schooloffreelancing" target="_blank">Mastodon</a> <a href="https://github.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">GitHub</a> <a href="https://gitlab.com/AnythingLinux/school-of-freelancing" target="_blank" rel="me noopener noreferrer">GitLab</a>
+          </div>
+        </div>
+        <nav aria-label="Footer: Freelancing Training">
+          <h3>Freelancing Training</h3>
+          <ul>
+            <li><a href="/freelancing-training/hermes-agent-training">Hermes Agent Training</a></li>
+            <li><a href="/freelancing-training/fusionpbx-training">FusionPBX VoIP Training</a></li>
+            <li><a href="/freelancing-training/telnyx-sms-api-training">Telnyx SMS API Training</a></li>
+            <li><a href="/freelancing-training/openai-training">OpenAI Developer Training</a></li>
+            <li><a href="/freelancing-training/claude-training">Claude Developer Training</a></li>
+            <li><a href="/freelancing-training/twilio-sms-api-training">Twilio Developer Training</a></li>
+            <li><a href="/freelancing-training">View All Training</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Project Support">
+          <h3>Project Support</h3>
+          <ul>
+            <li><a href="/project-support/telnyx-voip-setup">Telnyx SIP Trunking</a></li>
+            <li><a href="/project-support/odysseus-ai-setup">Odysseus AI Support</a></li>
+            <li><a href="/project-support/linux-server-support">Linux Server Support</a></li>
+            <li><a href="/project-support/ubuntu-linux-support">Ubuntu Linux Support</a></li>
+            <li><a href="/project-support/voice-ai-agent-setup">Voice AI Agent Setup</a></li>
+            <li><a href="/project-support/goautodial-voip-setup">GOautodial VoIP Support</a></li>
+            <li><a href="/project-support">View All Support</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Legal and Resources">
+          <h3>Legal &amp; Resources</h3>
+          <ul>
+            <li><a href="/resource-center/faqs">FAQs</a></li>
+            <li><a href="/locations">Locations</a></li>
+            <li><a href="/legal/refund-policy">Refund Policy</a></li>
+            <li><a href="/legal/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/resource-center">Resource Center</a></li>
+            <li><a href="/legal/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/legal/credential-verification">Credential Verification</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copy">© <time datetime="2015">2015</time>-<time datetime="2027">2027</time> by School Of Freelancing.</p>
+    </div>
+  </footer>
+<script>
+(function(){
+var burger=document.getElementById('burger'),links=document.getElementById('links');
+function closeMenu(){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+burger.addEventListener('click',function(){burger.setAttribute('aria-expanded',String(links.classList.toggle('open')))});
+links.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();burger.focus()}});
+var boxes=[].slice.call(document.querySelectorAll('[data-task]')),bar=document.getElementById('prog'),count=document.getElementById('count'),KEY='sof-session-05',saved=[];
+try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function update(){var d=boxes.filter(function(b){return b.checked}).map(function(b){return b.dataset.task});bar.value=d.length;count.textContent=d.length+' of '+boxes.length+' tasks done';try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+boxes.forEach(function(b){b.checked=saved.indexOf&&saved.indexOf(b.dataset.task)>-1;b.addEventListener('change',update)});
+update();
+var checks=[].slice.call(document.querySelectorAll('[data-check]')),CK='sof-session-05-checklist',ticked=[];
+try{ticked=JSON.parse(localStorage.getItem(CK))||[]}catch(e){}
+checks.forEach(function(c){c.checked=ticked.indexOf&&ticked.indexOf(c.dataset.check)>-1;c.addEventListener('change',function(){try{localStorage.setItem(CK,JSON.stringify(checks.filter(function(x){return x.checked}).map(function(x){return x.dataset.check})))}catch(e){}})});
+})();
+</script>
+</body>
+</html>

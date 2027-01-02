@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 20: Apache Hadoop Installation Support Service | School Of Freelancing</title>
+<meta name="description" content="Session 20 of Linux freelancing training: deploy and secure an Apache Hadoop cluster with HDFS, YARN and MapReduce on Ubuntu Linux.">
+<link rel="canonical" href="https://schooloffreelancing.com/freelancing-training/linux-freelancing-training/session-20/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ECEFF2;--ink:#0C1118;--cobalt:#1F3BFF;--green:#2BD576;--muted:#475160;--line:#C3CAD2;--mono:ui-monospace,'Ubuntu Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.6 'Ubuntu',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(860px,100% - 40px);margin-inline:auto}
+a{color:var(--cobalt);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{background:var(--cobalt);color:#fff;padding:56px 0 64px}
+header a,header :focus-visible{color:#fff;outline-color:#fff}
+.crumbs{font-size:.95rem;margin-bottom:34px}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px}
+.crumbs li+li::before{content:"/" / "";margin-right:10px;opacity:.7}
+.crumbs a{display:inline-block;padding:4px 0;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs [aria-current]{display:inline-block;padding:4px 0;font-weight:700}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:12em}
+.meta{margin-top:18px;font-size:1.15rem}
+.term{margin-top:40px;background:var(--ink);border-radius:10px;padding:24px}
+.term label{display:block;font-weight:700;margin-bottom:8px}
+.term input{width:100%;max-width:320px;font:1rem var(--mono);padding:11px 12px;border:1px solid #6B7889;border-radius:6px;background:#18202A;color:#fff}
+.term input::placeholder{color:#9AA6B6}
+.cmd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;font:clamp(1.05rem,3.4vw,1.6rem)/1.4 var(--mono);color:var(--green)}
+.cmd code::before{content:"$ " / "";color:#9AA6B6}
+button{font-family:inherit;font-size:.95rem;font-weight:700;padding:11px 18px;border-radius:6px;border:2px solid #fff;background:#fff;color:var(--ink);cursor:pointer}
+.hint{font-size:.95rem;color:#C9D1DB;margin-top:10px}
+.progressbar{position:sticky;top:72px;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.progressbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+progress{flex:1;height:10px;appearance:none;border:0;background:var(--paper);border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--paper)}
+progress::-webkit-progress-value{background:var(--cobalt);transition:width .25s}
+progress::-moz-progress-bar{background:var(--cobalt)}
+.count{font-weight:700;white-space:nowrap}
+main{padding:56px 0 72px}
+main h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:56px 0 20px}
+main h2:first-child{margin-top:0}
+.goals{padding-left:22px}
+.goals li,.assess li{margin-bottom:6px}
+.task{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-top:2px solid var(--ink)}
+.num{font-size:3.2rem;font-weight:800;line-height:1;color:var(--cobalt)}
+.task h3{font-size:1.4rem;margin-bottom:12px}
+.task ul{padding-left:20px}
+.task li{margin-bottom:8px;max-width:68ch}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--cobalt)}
+.task:has(:checked) .num{color:#137A43}
+.assess{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 24px 18px 48px}
+.next{margin-top:24px}
+.next p{margin-bottom:20px}
+.next a{display:inline-block;background:var(--cobalt);color:#fff;font-weight:700;padding:13px 22px;border-radius:6px;text-decoration:none}
+.next a:hover{background:var(--ink)}
+#site-footer :focus-visible{outline-color:#fff}
+@media(max-width:560px){.task{grid-template-columns:36px 1fr;gap:10px}.num{font-size:2.2rem}.term{padding:18px}.cmd code{flex-basis:100%;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* site menu and footer */
+ul[role=list],#site-footer ul{list-style:none}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap,#site-footer .wrap{width:min(1160px,100% - 48px)}
+.nav a,#site-footer a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;white-space:nowrap}
+.logo b{width:34px;height:34px;border-radius:6px;background:var(--cobalt);display:grid;place-items:center;flex:none}
+.logo svg{width:18px;height:18px;fill:#fff}
+.links{display:flex;gap:6px;align-items:center}
+.links a{display:block;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.97rem}
+.nav .links a:hover{background:var(--ink);color:#fff}
+.nav .links a[aria-current]{background:#DEE3E8}
+.nav .links a[aria-current]:hover{background:var(--ink)}
+.nav .links a.cta{margin-left:8px;padding:11px 22px;background:var(--cobalt);color:#fff}
+.nav .links a.cta:hover{background:var(--ink)}
+.burger{display:none;width:46px;height:46px;padding:0;border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font-size:1.2rem}
+.burger[aria-expanded=true]{background:var(--ink);color:#fff}
+#site-footer{background:var(--ink);color:#C9D1DB;padding:64px 0 32px;border-top:1px solid #2A3440}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px}
+.fg p{font-size:.95rem;margin-bottom:14px}
+.fg h3{color:#fff;font-size:1.05rem;margin-bottom:16px}
+.fg li a{display:inline-block;padding:4px 0;font-size:.95rem}
+#site-footer .logo,#site-footer strong,#site-footer a:hover{color:#fff}
+#site-footer p a{text-decoration:underline;text-underline-offset:3px}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.soc a{padding:7px 13px;border-radius:4px;border:1px solid #3A4552;font-size:.85rem}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid #2A3440;font-size:.88rem}
+@media(max-width:1000px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;padding:10px 16px 16px;box-shadow:0 18px 30px rgba(12,17,24,.16)}
+.links.open{display:flex}.burger{display:block}
+.nav .links a.cta{margin:8px 0 0;text-align:center}
+}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+@media(max-width:360px){.logo{font-size:.95rem}}
+
+/* session 2 content */
+main h3{font-size:1.4rem;margin:32px 0 14px}
+.task h3{margin-top:0}
+.task p{margin:14px 0 8px;max-width:68ch}
+.task ol,.goals{padding-left:22px}
+main>p{margin:12px 0;max-width:68ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+th{background:#DEE3E8}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.task .num{font-size:2.6rem}
+.checklist input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--cobalt)}
+.task>div{min-width:0}
+h4{font-size:1.15rem;margin:24px 0 10px}
+pre{background:var(--ink);color:#fff;border-radius:8px;padding:14px 16px;margin:10px 0;overflow-x:auto;font:.95rem/1.6 var(--mono)}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+:not(pre)>code{background:#DEE3E8;border-radius:4px;padding:1px 5px}
+blockquote{margin:16px 0;padding:14px 18px;background:#fff;border-left:4px solid var(--cobalt)}
+.task blockquote p{margin:0}
+@media(max-width:560px){.task{grid-template-columns:44px 1fr}.task .num{font-size:2rem}}
+main .wrap,main{min-width:0}
+.tick{text-align:center}
+.tick input{width:22px;height:22px;accent-color:var(--cobalt);cursor:pointer}
+blockquote p{margin:0}
+main .wrap,main{min-width:0}
+.tick{text-align:center}
+.tick input{width:22px;height:22px;accent-color:var(--cobalt);cursor:pointer}
+blockquote p{margin:0}
+header a{color:#fff}
+</style>
+</head>
+<body>
+<nav class="nav" id="site-nav" aria-label="Main navigation">
+  <div class="wrap bar">
+    <a class="logo" href="https://schooloffreelancing.com/" aria-label="School Of Freelancing Home"><b><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></b>School Of Freelancing</a>
+    <ul class="links" id="links" role="list">
+      <li><a href="https://schooloffreelancing.com/freelancing-training" aria-current="true">Freelancing Training</a></li>
+      <li><a href="https://schooloffreelancing.com/project-support">Project Support</a></li>
+      <li><a href="https://schooloffreelancing.com/resource-center/testimonials">Testimonials</a></li>
+      <li><a href="https://schooloffreelancing.com/about-us">About Us</a></li>
+      <li><a href="https://schooloffreelancing.com/contact-us" class="cta">Contact Us</a></li>
+    </ul>
+    <button class="burger" id="burger" type="button" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><span aria-hidden="true">&#9776;</span></button>
+  </div>
+</nav>
+<header><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol role="list">
+<li><a href="https://schooloffreelancing.com/">Home</a></li>
+<li><a href="https://schooloffreelancing.com/freelancing-training">All Training</a></li>
+<li><a href="/freelancing-training/linux-freelancing-training">Linux Freelancing Training</a></li>
+<li><span aria-current="page">Session 20</span></li>
+</ol>
+</nav>
+<h1>Apache Hadoop Installation Support Service</h1>
+<p class="meta">Session 20. Freelance project simulation: Deploy, configure, secure and deliver an Apache Hadoop cluster for a client requiring distributed storage and large-scale data processing. Two hours at most, plus an independent practical lab. Stack: Java, Apache Hadoop, HDFS, YARN, MapReduce, SSH, DNS, Domain. Architecture: client applications → domain / private network → Hadoop cluster.</p>
+</div></header>
+<div class="progressbar"><div class="wrap"><progress id="prog" max="15" value="0" aria-label="Task progress"></progress><span class="count" id="count" aria-live="polite">0 of 15 tasks done</span></div></div>
+<main class="wrap">
+<h2>Client job scenario</h2>
+<p><strong>Client:</strong> DataBridge Analytics</p>
+<p><strong>Project:</strong> Apache Hadoop Distributed Storage and Processing Cluster Deployment</p>
+<p><strong>Job Description:</strong></p>
+<p>DataBridge Analytics needs a Linux infrastructure engineer to deploy an Apache Hadoop cluster on Ubuntu Linux servers.</p>
+<p>The infrastructure must provide distributed file storage through HDFS and distributed resource management and processing through YARN and MapReduce.</p>
+<p>The engineer must configure cluster communication, domain-based host identification, storage management, access security, monitoring, testing, backup procedures and technical documentation.</p>
+<h2>Project tasks</h2>
+<section class="task" id="task-1" aria-labelledby="t1">
+<span class="num" aria-hidden="true">1</span>
+<div><h3 id="t1"><span class="vh">Task 1: </span>Client Requirements Analysis</h3>
+<p>Students will learn to:</p>
+<ol>
+<li>Analyse the client's distributed storage and processing requirements.</li>
+<li>Understand Hadoop architecture and its major components.</li>
+<li>Identify NameNode, DataNode, ResourceManager and NodeManager responsibilities.</li>
+<li>Understand HDFS replication and distributed storage.</li>
+<li>Understand YARN resource management and MapReduce processing.</li>
+<li>Identify cluster node requirements and network dependencies.</li>
+<li>Estimate CPU, memory, storage and network requirements.</li>
+<li>Identify hostname, DNS and private network requirements.</li>
+<li>Define authentication, authorization and data protection requirements.</li>
+<li>Prepare client clarification questions and project acceptance criteria.</li>
+</ol>
+<p><strong>Expected deliverable:</strong> Client requirements document and Hadoop cluster architecture plan.</p>
+<label class="done"><input type="checkbox" data-task="1"> Task 1 done</label></div>
+</section>
+<section class="task" id="task-2" aria-labelledby="t2">
+<span class="num" aria-hidden="true">2</span>
+<div><h3 id="t2"><span class="vh">Task 2: </span>Freelance Proposal and Project Planning</h3>
+<p>Prepare a professional proposal containing:</p>
+<ul>
+<li>Project requirements and technical scope.</li>
+<li>Ubuntu server and network preparation.</li>
+<li>Java runtime and Hadoop deployment.</li>
+<li>HDFS distributed storage configuration.</li>
+<li>YARN resource management configuration.</li>
+<li>MapReduce processing validation.</li>
+<li>Domain and hostname configuration.</li>
+<li>Cluster security and access control.</li>
+<li>Monitoring and operational procedures.</li>
+<li>Backup and recovery planning.</li>
+<li>Testing, documentation and client handover.</li>
+<li>Project milestones and acceptance criteria.</li>
+</ul>
+<p><strong>Expected deliverable:</strong> Professional infrastructure deployment proposal and implementation plan.</p>
+<label class="done"><input type="checkbox" data-task="2"> Task 2 done</label></div>
+</section>
+<section class="task" id="task-3" aria-labelledby="t3">
+<span class="num" aria-hidden="true">3</span>
+<div><h3 id="t3"><span class="vh">Task 3: </span>Ubuntu Linux Servers and Network Preparation</h3>
+<ul>
+<li>Review server resources and operating system configuration.</li>
+<li>Identify master and worker node responsibilities.</li>
+<li>Configure secure SSH administration.</li>
+<li>Update operating systems and install required dependencies.</li>
+<li>Configure hostname resolution and DNS records.</li>
+<li>Establish private network communication between cluster nodes.</li>
+<li>Verify connectivity between master and worker nodes.</li>
+<li>Review firewall policies and required network access.</li>
+<li>Plan Hadoop installation, configuration and data directories.</li>
+<li>Review storage capacity and filesystem requirements.</li>
+</ul>
+<p><strong>Expected deliverable:</strong> Prepared Ubuntu cluster nodes with verified private network communication and hostname resolution.</p>
+<label class="done"><input type="checkbox" data-task="3"> Task 3 done</label></div>
+</section>
+<section class="task" id="task-4" aria-labelledby="t4">
+<span class="num" aria-hidden="true">4</span>
+<div><h3 id="t4"><span class="vh">Task 4: </span>Java Runtime and Apache Hadoop Installation</h3>
+<ul>
+<li>Understand Hadoop's Java runtime requirements.</li>
+<li>Verify Java compatibility with the selected Hadoop release.</li>
+<li>Select and verify a suitable stable Hadoop release.</li>
+<li>Understand Hadoop distribution and configuration directories.</li>
+<li>Install Apache Hadoop on designated cluster nodes.</li>
+<li>Configure Hadoop environment variables.</li>
+<li>Configure Java runtime environment settings.</li>
+<li>Create dedicated operating-system service accounts.</li>
+<li>Understand Hadoop configuration ownership and permissions.</li>
+<li>Verify Hadoop installation and runtime availability.</li>
+</ul>
+<p><strong>Expected deliverable:</strong> Installed Hadoop distribution with documented Java and Hadoop versions.</p>
+<label class="done"><input type="checkbox" data-task="4"> Task 4 done</label></div>
+</section>
+<section class="task" id="task-5" aria-labelledby="t5">
+<span class="num" aria-hidden="true">5</span>
+<div><h3 id="t5"><span class="vh">Task 5: </span>Hadoop Cluster Architecture and Configuration</h3>
+<p>Understand and configure the major Hadoop services:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NameNode</td>
+<td>HDFS filesystem namespace and metadata</td>
+</tr>
+<tr>
+<td>DataNode</td>
+<td>Distributed data block storage</td>
+</tr>
+<tr>
+<td>Secondary NameNode</td>
+<td>Periodic checkpointing of NameNode metadata</td>
+</tr>
+<tr>
+<td>ResourceManager</td>
+<td>Cluster resource allocation and scheduling</td>
+</tr>
+<tr>
+<td>NodeManager</td>
+<td>Resource and container management on worker nodes</td>
+</tr>
+<tr>
+<td>MapReduce</td>
+<td>Distributed data processing framework</td>
+</tr>
+<tr>
+<td>JobHistory Server</td>
+<td>Completed MapReduce job history</td>
+</tr>
+</tbody>
+</table></div>
+<p>Students will learn to:</p>
+<ul>
+<li>Assign Hadoop services to appropriate nodes.</li>
+<li>Configure cluster hostnames.</li>
+<li>Configure Hadoop environment settings.</li>
+<li>Understand configuration distribution across nodes.</li>
+<li>Configure service ownership and permissions.</li>
+<li>Review daemon startup and shutdown responsibilities.</li>
+</ul>
+<p><strong>Expected deliverable:</strong> Documented Hadoop cluster architecture and service configuration.</p>
+<label class="done"><input type="checkbox" data-task="5"> Task 5 done</label></div>
+</section>
+<section class="task" id="task-6" aria-labelledby="t6">
+<span class="num" aria-hidden="true">6</span>
+<div><h3 id="t6"><span class="vh">Task 6: </span>HDFS Distributed Storage Configuration</h3>
+<ul>
+<li>Understand HDFS architecture and data blocks.</li>
+<li>Configure NameNode and DataNode services.</li>
+<li>Understand filesystem namespace management.</li>
+<li>Configure HDFS replication.</li>
+<li>Understand block placement and storage distribution.</li>
+<li>Create HDFS directories.</li>
+<li>Upload and download sample datasets.</li>
+<li>Verify filesystem permissions.</li>
+<li>Inspect file and block information.</li>
+<li>Test distributed storage availability.</li>
+<li>Understand NameNode metadata and checkpointing.</li>
+</ul>
+<p><strong>Practical exercise:</strong> Upload a sample business dataset and verify its storage and accessibility through HDFS.</p>
+<p><strong>Expected deliverable:</strong> Working HDFS distributed storage environment.</p>
+<label class="done"><input type="checkbox" data-task="6"> Task 6 done</label></div>
+</section>
+<section class="task" id="task-7" aria-labelledby="t7">
+<span class="num" aria-hidden="true">7</span>
+<div><h3 id="t7"><span class="vh">Task 7: </span>YARN Resource Management Configuration</h3>
+<ul>
+<li>Understand YARN architecture.</li>
+<li>Configure ResourceManager.</li>
+<li>Configure NodeManager services.</li>
+<li>Understand containers and resource allocation.</li>
+<li>Review CPU and memory allocation settings.</li>
+<li>Understand scheduler responsibilities.</li>
+<li>Review application submission and execution.</li>
+<li>Inspect application status and resource usage.</li>
+<li>Understand resource queues and scheduling concepts.</li>
+</ul>
+<p><strong>Expected deliverable:</strong> Working YARN resource management environment.</p>
+<label class="done"><input type="checkbox" data-task="7"> Task 7 done</label></div>
+</section>
+<section class="task" id="task-8" aria-labelledby="t8">
+<span class="num" aria-hidden="true">8</span>
+<div><h3 id="t8"><span class="vh">Task 8: </span>MapReduce Data Processing</h3>
+<ul>
+<li>Understand the MapReduce processing model.</li>
+<li>Prepare a sample dataset.</li>
+<li>Understand mapper and reducer responsibilities.</li>
+<li>Configure MapReduce execution through YARN.</li>
+<li>Submit a sample MapReduce job.</li>
+<li>Monitor job execution.</li>
+<li>Review job history and processing results.</li>
+<li>Identify failed jobs and common execution problems.</li>
+<li>Verify output files in HDFS.</li>
+</ul>
+<p><strong>Practical exercise:</strong> Process a sample dataset using a MapReduce word-count workload and verify the results.</p>
+<p><strong>Expected deliverable:</strong> Successfully completed MapReduce job with results stored in HDFS.</p>
+<label class="done"><input type="checkbox" data-task="8"> Task 8 done</label></div>
+</section>
+<section class="task" id="task-9" aria-labelledby="t9">
+<span class="num" aria-hidden="true">9</span>
+<div><h3 id="t9"><span class="vh">Task 9: </span>Domain, Hostname and Cluster Communication</h3>
+<ul>
+<li>Understand the difference between public and private DNS.</li>
+<li>Configure hostnames for Hadoop cluster nodes.</li>
+<li>Configure DNS records where applicable.</li>
+<li>Verify forward and reverse name resolution where required.</li>
+<li>Understand Hadoop inter-node communication.</li>
+<li>Review service bind addresses and advertised hostnames.</li>
+<li>Configure secure access to administrative web interfaces.</li>
+<li>Document node names and network architecture.</li>
+</ul>
+<p><strong>Example demonstration hostnames:</strong></p>
+<ul>
+<li><code>namenode.example.com</code></li>
+<li><code>datanode1.example.com</code></li>
+<li><code>datanode2.example.com</code></li>
+<li><code>resourcemanager.example.com</code></li>
+</ul>
+<p><strong>Important:</strong> A public domain is not a substitute for private cluster networking. Hadoop's internal service communication should use a controlled private network. Publicly accessible administrative interfaces must not be exposed without appropriate authentication and access restrictions.</p>
+<p><strong>Expected deliverable:</strong> Verified cluster hostname resolution and documented network architecture.</p>
+<label class="done"><input type="checkbox" data-task="9"> Task 9 done</label></div>
+</section>
+<section class="task" id="task-10" aria-labelledby="t10">
+<span class="num" aria-hidden="true">10</span>
+<div><h3 id="t10"><span class="vh">Task 10: </span>Hadoop Cluster Security and Access Control</h3>
+<ul>
+<li>Understand Hadoop security architecture.</li>
+<li>Understand Kerberos-based authentication.</li>
+<li>Review HDFS permissions and ownership.</li>
+<li>Understand YARN access controls.</li>
+<li>Separate administrative and service identities.</li>
+<li>Protect Hadoop configuration and credential files.</li>
+<li>Restrict network access to cluster services.</li>
+<li>Review encryption requirements for data in transit and at rest.</li>
+<li>Understand secure management access.</li>
+<li>Review audit logs and security events.</li>
+</ul>
+<p><strong>Expected deliverable:</strong> Documented security design and verified access-control policies.</p>
+<p><strong>Production requirement:</strong> A production Hadoop cluster must use appropriate authentication, normally Kerberos, and controlled network access. An unsecured learning cluster must remain isolated from public networks. Do not expose unrestricted HDFS or YARN services to the internet.</p>
+<label class="done"><input type="checkbox" data-task="10"> Task 10 done</label></div>
+</section>
+<section class="task" id="task-11" aria-labelledby="t11">
+<span class="num" aria-hidden="true">11</span>
+<div><h3 id="t11"><span class="vh">Task 11: </span>Cluster Monitoring and Troubleshooting</h3>
+<ul>
+<li>Review NameNode and DataNode health.</li>
+<li>Inspect HDFS storage capacity.</li>
+<li>Monitor DataNode availability.</li>
+<li>Review ResourceManager and NodeManager status.</li>
+<li>Monitor YARN application execution.</li>
+<li>Inspect MapReduce job failures.</li>
+<li>Review Hadoop daemon logs.</li>
+<li>Identify common hostname and connectivity problems.</li>
+<li>Understand memory and storage-related failures.</li>
+<li>Document routine cluster maintenance.</li>
+</ul>
+<p><strong>Expected deliverable:</strong> Cluster health report and troubleshooting documentation.</p>
+<label class="done"><input type="checkbox" data-task="11"> Task 11 done</label></div>
+</section>
+<section class="task" id="task-12" aria-labelledby="t12">
+<span class="num" aria-hidden="true">12</span>
+<div><h3 id="t12"><span class="vh">Task 12: </span>Backup, Recovery and Maintenance</h3>
+<ul>
+<li>Understand NameNode metadata backup requirements.</li>
+<li>Review HDFS data protection and replication.</li>
+<li>Understand the difference between replication and backup.</li>
+<li>Prepare a backup strategy for critical cluster metadata and configuration.</li>
+<li>Plan recovery of service configuration.</li>
+<li>Understand DataNode storage recovery considerations.</li>
+<li>Review upgrade and maintenance planning.</li>
+<li>Document recovery testing and operational procedures.</li>
+</ul>
+<p><strong>Expected deliverable:</strong> Documented backup and recovery plan with a tested restoration exercise.</p>
+<label class="done"><input type="checkbox" data-task="12"> Task 12 done</label></div>
+</section>
+<section class="task" id="task-13" aria-labelledby="t13">
+<span class="num" aria-hidden="true">13</span>
+<div><h3 id="t13"><span class="vh">Task 13: </span>Production Testing and Client Acceptance</h3>
+<p>Students must verify:</p>
+<ol>
+<li>All required cluster nodes are reachable.</li>
+<li>Hadoop services start and remain operational.</li>
+<li>NameNode and DataNode communication works.</li>
+<li>HDFS directories can be created.</li>
+<li>Files can be uploaded and downloaded.</li>
+<li>HDFS replication behaves as configured.</li>
+<li>ResourceManager and NodeManager services are healthy.</li>
+<li>YARN accepts and manages application workloads.</li>
+<li>MapReduce jobs execute successfully.</li>
+<li>Processing results are stored in HDFS.</li>
+<li>Access-control policies work as expected.</li>
+<li>Cluster monitoring and logs are available.</li>
+<li>Backup and recovery procedures are documented and tested.</li>
+</ol>
+<p><strong>Expected deliverable:</strong> Completed cluster acceptance test report.</p>
+<label class="done"><input type="checkbox" data-task="13"> Task 13 done</label></div>
+</section>
+<section class="task" id="task-14" aria-labelledby="t14">
+<span class="num" aria-hidden="true">14</span>
+<div><h3 id="t14"><span class="vh">Task 14: </span>Client Documentation and Handover</h3>
+<p>Prepare a professional technical handover containing:</p>
+<ul>
+<li>Cluster architecture diagram.</li>
+<li>Ubuntu server inventory.</li>
+<li>Hostname and DNS configuration.</li>
+<li>Java and Hadoop version information.</li>
+<li>Hadoop service allocation.</li>
+<li>HDFS storage architecture.</li>
+<li>Replication configuration.</li>
+<li>YARN resource management configuration.</li>
+<li>MapReduce processing workflow.</li>
+<li>Security and access-control design.</li>
+<li>Monitoring and troubleshooting procedures.</li>
+<li>Backup and recovery procedures.</li>
+<li>Maintenance and upgrade plan.</li>
+<li>Outstanding issues and operational recommendations.</li>
+</ul>
+<p>Never include passwords, private keys, Kerberos keytab contents or other confidential credentials in handover documents.</p>
+<p><strong>Expected deliverable:</strong> Complete technical documentation and client handover package.</p>
+<label class="done"><input type="checkbox" data-task="14"> Task 14 done</label></div>
+</section>
+<section class="task" id="task-15" aria-labelledby="t15">
+<span class="num" aria-hidden="true">15</span>
+<div><h3 id="t15"><span class="vh">Task 15: </span>Portfolio and Professional Project Presentation</h3>
+<p>Prepare a technical demonstration portfolio containing:</p>
+<ul>
+<li>Hadoop cluster architecture diagram.</li>
+<li>Ubuntu server preparation evidence.</li>
+<li>Hadoop installation and configuration overview.</li>
+<li>HDFS storage demonstration.</li>
+<li>DataNode and NameNode health evidence.</li>
+<li>YARN resource management demonstration.</li>
+<li>MapReduce job execution evidence.</li>
+<li>Domain and hostname verification.</li>
+<li>Cluster security configuration overview.</li>
+<li>Monitoring and backup evidence.</li>
+<li>Technical deployment documentation.</li>
+</ul>
+<p>Create a technical demonstration video and professional project description.</p>
+<p>Clearly identify simulated work as a demonstration, not a paid client project. Obtain client permission before publishing real client names, domains, screenshots or infrastructure details.</p>
+<label class="done"><input type="checkbox" data-task="15"> Task 15 done</label></div>
+</section>
+<h2>Two-hour guided training schedule</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Assessment Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client requirements analysis and proposal</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Ubuntu server and network preparation</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Java and Hadoop installation</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Hadoop cluster architecture and configuration</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>HDFS distributed storage and replication</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>YARN resource management</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>MapReduce job execution and verification</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Domain, hostname and cluster communication</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Security and access-control configuration</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Monitoring, backup and recovery</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Documentation, handover and portfolio</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Independent practical lab</h2>
+<p>Students must independently deploy a Hadoop cluster using Ubuntu Linux servers and a controlled private network.</p>
+<p><strong>Required practical deliverables:</strong></p>
+<ol>
+<li>Prepared Ubuntu cluster nodes.</li>
+<li>Verified Java runtime compatibility.</li>
+<li>Installed Apache Hadoop.</li>
+<li>Configured master and worker nodes.</li>
+<li>Configured NameNode and DataNode services.</li>
+<li>Working HDFS distributed storage.</li>
+<li>Verified HDFS replication.</li>
+<li>Configured ResourceManager and NodeManager.</li>
+<li>Successful YARN application execution.</li>
+<li>Completed MapReduce processing demonstration.</li>
+<li>Verified hostname and network communication.</li>
+<li>Documented security configuration.</li>
+<li>Cluster health and troubleshooting report.</li>
+<li>Backup and recovery documentation.</li>
+<li>Complete technical handover.</li>
+<li>Portfolio demonstration.</li>
+</ol>
+<h2>Mentor assessment (100 points)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Assessment Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client requirements analysis and proposal</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Ubuntu server and network preparation</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Java and Hadoop installation</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Hadoop cluster architecture and configuration</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>HDFS distributed storage and replication</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>YARN resource management</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>MapReduce job execution and verification</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Domain, hostname and cluster communication</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Security and access-control configuration</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Monitoring, backup and recovery</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Documentation, handover and portfolio</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Completion checklist</h2>
+<ul class="checklist" role="list"><li><label><input type="checkbox" data-check="1"> Client requirements and deployment proposal documented.</label></li><li><label><input type="checkbox" data-check="2"> Ubuntu cluster nodes prepared.</label></li><li><label><input type="checkbox" data-check="3"> Java compatibility verified.</label></li><li><label><input type="checkbox" data-check="4"> Apache Hadoop installed.</label></li><li><label><input type="checkbox" data-check="5"> Master and worker nodes configured.</label></li><li><label><input type="checkbox" data-check="6"> Hadoop services configured.</label></li><li><label><input type="checkbox" data-check="7"> HDFS NameNode and DataNode operational.</label></li><li><label><input type="checkbox" data-check="8"> HDFS file storage and retrieval tested.</label></li><li><label><input type="checkbox" data-check="9"> HDFS replication verified.</label></li><li><label><input type="checkbox" data-check="10"> YARN ResourceManager and NodeManager operational.</label></li><li><label><input type="checkbox" data-check="11"> MapReduce job completed successfully.</label></li><li><label><input type="checkbox" data-check="12"> Job results verified in HDFS.</label></li><li><label><input type="checkbox" data-check="13"> Hostname and network resolution verified.</label></li><li><label><input type="checkbox" data-check="14"> Cluster security requirements reviewed.</label></li><li><label><input type="checkbox" data-check="15"> Monitoring and troubleshooting reviewed.</label></li><li><label><input type="checkbox" data-check="16"> Backup and recovery plan tested.</label></li><li><label><input type="checkbox" data-check="17"> Client handover documentation completed.</label></li><li><label><input type="checkbox" data-check="18"> Portfolio demonstration reviewed.</label></li></ul>
+<h2>Final client delivery</h2>
+<p>The simulated project is complete when:</p>
+<ol>
+<li>Hadoop cluster nodes communicate through the configured private network.</li>
+<li>NameNode and DataNode services operate successfully.</li>
+<li>HDFS stores and retrieves files across the cluster.</li>
+<li>Configured data replication is verified.</li>
+<li>YARN manages cluster resources and application workloads.</li>
+<li>MapReduce jobs execute successfully.</li>
+<li>Processing results are stored and retrievable through HDFS.</li>
+<li>Access-control and security requirements are demonstrated.</li>
+<li>Cluster health and operational monitoring are documented.</li>
+<li>Backup and recovery procedures are documented and tested.</li>
+<li>The client receives complete technical documentation and operational handover.</li>
+</ol>
+<p><strong>Final practical assessment:</strong> Students must demonstrate distributed file storage, successful MapReduce processing, cluster service health and the security architecture. They must explain how to troubleshoot failures and recover critical cluster configuration.</p>
+<p><strong>Production deployment standards:</strong></p>
+<ul>
+<li>Select Hadoop and Java versions based on verified compatibility.</li>
+<li>Use dedicated service accounts for HDFS and YARN.</li>
+<li>Keep internal Hadoop traffic on controlled private networks.</li>
+<li>Use Kerberos authentication for production deployments.</li>
+<li>Protect HDFS data and YARN application submission interfaces.</li>
+<li>Monitor storage capacity, memory, CPU and service availability.</li>
+<li>Distinguish HDFS replication from independent backup.</li>
+<li>Do not describe a single-node or unsecured pseudo-distributed installation as a production cluster.</li>
+<li>Treat NameNode high availability, federation, Kerberos integration and multi-rack deployments as advanced extensions requiring separate infrastructure and failure testing.</li>
+</ul>
+<p><strong>Curriculum completion standard:</strong> A student should be able to analyse a distributed data infrastructure request, prepare a deployment proposal, configure Hadoop services, validate HDFS and YARN, execute a MapReduce workload, explain security and recovery requirements, and deliver the project professionally.</p>
+<div class="next">
+<p>Finish all tasks and pass your mentor’s review before you start Session 21.</p>
+<a href="/freelancing-training/linux-freelancing-training/session-21/">Open Session 21</a>
+</div>
+</main>
+<footer id="site-footer">
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <a href="/" class="logo"><b><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"></path></svg></b>School Of Freelancing</a>
+          <p style="margin-top:16px">Linux &amp; AI-native training for freelancers and elite professional support for businesses. Founded in <time datetime="2015-02-02">2015</time> by <strong><a href="https://www.linkedin.com/in/anythinglinux/" target="_blank" rel="author noopener noreferrer">Karim (Masum)</a></strong>, Government-Verified Freelancer.</p>
+          <div class="soc">
+            <a href="https://www.facebook.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">Facebook</a> <a href="https://www.linkedin.com/company/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">LinkedIn</a> <a href="https://www.youtube.com/@SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">YouTube</a> <a href="https://x.com/SchoolOfFreelan" target="_blank" rel="me noopener noreferrer">X</a> <a rel="me noopener noreferrer" href="https://mastodon.social/@schooloffreelancing" target="_blank">Mastodon</a> <a href="https://github.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">GitHub</a> <a href="https://gitlab.com/AnythingLinux/school-of-freelancing" target="_blank" rel="me noopener noreferrer">GitLab</a>
+          </div>
+        </div>
+        <nav aria-label="Footer: Freelancing Training">
+          <h3>Freelancing Training</h3>
+          <ul>
+            <li><a href="/freelancing-training/hermes-agent-training">Hermes Agent Training</a></li>
+            <li><a href="/freelancing-training/fusionpbx-training">FusionPBX VoIP Training</a></li>
+            <li><a href="/freelancing-training/telnyx-sms-api-training">Telnyx SMS API Training</a></li>
+            <li><a href="/freelancing-training/openai-training">OpenAI Developer Training</a></li>
+            <li><a href="/freelancing-training/claude-training">Claude Developer Training</a></li>
+            <li><a href="/freelancing-training/twilio-sms-api-training">Twilio Developer Training</a></li>
+            <li><a href="/freelancing-training">View All Training</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Project Support">
+          <h3>Project Support</h3>
+          <ul>
+            <li><a href="/project-support/telnyx-voip-setup">Telnyx SIP Trunking</a></li>
+            <li><a href="/project-support/odysseus-ai-setup">Odysseus AI Support</a></li>
+            <li><a href="/project-support/linux-server-support">Linux Server Support</a></li>
+            <li><a href="/project-support/ubuntu-linux-support">Ubuntu Linux Support</a></li>
+            <li><a href="/project-support/voice-ai-agent-setup">Voice AI Agent Setup</a></li>
+            <li><a href="/project-support/goautodial-voip-setup">GOautodial VoIP Support</a></li>
+            <li><a href="/project-support">View All Support</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Legal and Resources">
+          <h3>Legal &amp; Resources</h3>
+          <ul>
+            <li><a href="/resource-center/faqs">FAQs</a></li>
+            <li><a href="/locations">Locations</a></li>
+            <li><a href="/legal/refund-policy">Refund Policy</a></li>
+            <li><a href="/legal/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/resource-center">Resource Center</a></li>
+            <li><a href="/legal/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/legal/credential-verification">Credential Verification</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copy">© <time datetime="2015">2015</time>-<time datetime="2027">2027</time> by School Of Freelancing.</p>
+    </div>
+  </footer>
+<script>
+(function(){
+var burger=document.getElementById('burger'),links=document.getElementById('links');
+function closeMenu(){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+burger.addEventListener('click',function(){burger.setAttribute('aria-expanded',String(links.classList.toggle('open')))});
+links.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();burger.focus()}});
+var boxes=[].slice.call(document.querySelectorAll('[data-task]')),bar=document.getElementById('prog'),count=document.getElementById('count'),KEY='sof-session-20',saved=[];
+try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function update(){var d=boxes.filter(function(b){return b.checked}).map(function(b){return b.dataset.task});bar.value=d.length;count.textContent=d.length+' of '+boxes.length+' tasks done';try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+boxes.forEach(function(b){b.checked=saved.indexOf&&saved.indexOf(b.dataset.task)>-1;b.addEventListener('change',update)});
+update();
+var checks=[].slice.call(document.querySelectorAll('[data-check]')),CK='sof-session-20-checklist',ticked=[];
+try{ticked=JSON.parse(localStorage.getItem(CK))||[]}catch(e){}
+checks.forEach(function(c){c.checked=ticked.indexOf&&ticked.indexOf(c.dataset.check)>-1;c.addEventListener('change',function(){try{localStorage.setItem(CK,JSON.stringify(checks.filter(function(x){return x.checked}).map(function(x){return x.dataset.check})))}catch(e){}})});
+})();
+</script>
+</body>
+</html>

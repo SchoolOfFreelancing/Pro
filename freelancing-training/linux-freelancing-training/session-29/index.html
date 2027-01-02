@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 29: Ruby on Rails Production Deployment on Linux | School Of Freelancing</title>
+<meta name="description" content="Session 29 of Linux freelancing training: deploy Ruby on Rails on Ubuntu Linux, then build a portfolio, demo video and marketing campaign.">
+<link rel="canonical" href="https://schooloffreelancing.com/freelancing-training/linux-freelancing-training/session-29/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ECEFF2;--ink:#0C1118;--cobalt:#1F3BFF;--green:#2BD576;--muted:#475160;--line:#C3CAD2;--mono:ui-monospace,'Ubuntu Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.6 'Ubuntu',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(860px,100% - 40px);margin-inline:auto}
+a{color:var(--cobalt);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{background:var(--cobalt);color:#fff;padding:56px 0 64px}
+header a,header :focus-visible{color:#fff;outline-color:#fff}
+.crumbs{font-size:.95rem;margin-bottom:34px}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px}
+.crumbs li+li::before{content:"/" / "";margin-right:10px;opacity:.7}
+.crumbs a{display:inline-block;padding:4px 0;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs [aria-current]{display:inline-block;padding:4px 0;font-weight:700}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:12em}
+.meta{margin-top:18px;font-size:1.15rem}
+.term{margin-top:40px;background:var(--ink);border-radius:10px;padding:24px}
+.term label{display:block;font-weight:700;margin-bottom:8px}
+.term input{width:100%;max-width:320px;font:1rem var(--mono);padding:11px 12px;border:1px solid #6B7889;border-radius:6px;background:#18202A;color:#fff}
+.term input::placeholder{color:#9AA6B6}
+.cmd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;font:clamp(1.05rem,3.4vw,1.6rem)/1.4 var(--mono);color:var(--green)}
+.cmd code::before{content:"$ " / "";color:#9AA6B6}
+button{font-family:inherit;font-size:.95rem;font-weight:700;padding:11px 18px;border-radius:6px;border:2px solid #fff;background:#fff;color:var(--ink);cursor:pointer}
+.hint{font-size:.95rem;color:#C9D1DB;margin-top:10px}
+.progressbar{position:sticky;top:72px;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.progressbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+progress{flex:1;height:10px;appearance:none;border:0;background:var(--paper);border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--paper)}
+progress::-webkit-progress-value{background:var(--cobalt);transition:width .25s}
+progress::-moz-progress-bar{background:var(--cobalt)}
+.count{font-weight:700;white-space:nowrap}
+main{padding:56px 0 72px}
+main h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:56px 0 20px}
+main h2:first-child{margin-top:0}
+.goals{padding-left:22px}
+.goals li,.assess li{margin-bottom:6px}
+.task{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-top:2px solid var(--ink)}
+.num{font-size:3.2rem;font-weight:800;line-height:1;color:var(--cobalt)}
+.task h3{font-size:1.4rem;margin-bottom:12px}
+.task ul{padding-left:20px}
+.task li{margin-bottom:8px;max-width:68ch}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--cobalt)}
+.task:has(:checked) .num{color:#137A43}
+.assess{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 24px 18px 48px}
+.next{margin-top:24px}
+.next p{margin-bottom:20px}
+.next a{display:inline-block;background:var(--cobalt);color:#fff;font-weight:700;padding:13px 22px;border-radius:6px;text-decoration:none}
+.next a:hover{background:var(--ink)}
+#site-footer :focus-visible{outline-color:#fff}
+@media(max-width:560px){.task{grid-template-columns:36px 1fr;gap:10px}.num{font-size:2.2rem}.term{padding:18px}.cmd code{flex-basis:100%;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* site menu and footer */
+ul[role=list],#site-footer ul{list-style:none}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap,#site-footer .wrap{width:min(1160px,100% - 48px)}
+.nav a,#site-footer a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;white-space:nowrap}
+.logo b{width:34px;height:34px;border-radius:6px;background:var(--cobalt);display:grid;place-items:center;flex:none}
+.logo svg{width:18px;height:18px;fill:#fff}
+.links{display:flex;gap:6px;align-items:center}
+.links a{display:block;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.97rem}
+.nav .links a:hover{background:var(--ink);color:#fff}
+.nav .links a[aria-current]{background:#DEE3E8}
+.nav .links a[aria-current]:hover{background:var(--ink)}
+.nav .links a.cta{margin-left:8px;padding:11px 22px;background:var(--cobalt);color:#fff}
+.nav .links a.cta:hover{background:var(--ink)}
+.burger{display:none;width:46px;height:46px;padding:0;border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font-size:1.2rem}
+.burger[aria-expanded=true]{background:var(--ink);color:#fff}
+#site-footer{background:var(--ink);color:#C9D1DB;padding:64px 0 32px;border-top:1px solid #2A3440}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px}
+.fg p{font-size:.95rem;margin-bottom:14px}
+.fg h3{color:#fff;font-size:1.05rem;margin-bottom:16px}
+.fg li a{display:inline-block;padding:4px 0;font-size:.95rem}
+#site-footer .logo,#site-footer strong,#site-footer a:hover{color:#fff}
+#site-footer p a{text-decoration:underline;text-underline-offset:3px}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.soc a{padding:7px 13px;border-radius:4px;border:1px solid #3A4552;font-size:.85rem}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid #2A3440;font-size:.88rem}
+@media(max-width:1000px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;padding:10px 16px 16px;box-shadow:0 18px 30px rgba(12,17,24,.16)}
+.links.open{display:flex}.burger{display:block}
+.nav .links a.cta{margin:8px 0 0;text-align:center}
+}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+@media(max-width:360px){.logo{font-size:.95rem}}
+
+/* session 2 content */
+main h3{font-size:1.4rem;margin:32px 0 14px}
+.task h3{margin-top:0}
+.task p{margin:14px 0 8px;max-width:68ch}
+.task ol,.goals{padding-left:22px}
+main>p{margin:12px 0;max-width:68ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+th{background:#DEE3E8}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.task .num{font-size:2.6rem}
+.checklist input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--cobalt)}
+.task>div{min-width:0}
+h4{font-size:1.15rem;margin:24px 0 10px}
+pre{background:var(--ink);color:#fff;border-radius:8px;padding:14px 16px;margin:10px 0;overflow-x:auto;font:.95rem/1.6 var(--mono)}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+:not(pre)>code{background:#DEE3E8;border-radius:4px;padding:1px 5px}
+blockquote{margin:16px 0;padding:14px 18px;background:#fff;border-left:4px solid var(--cobalt)}
+.task blockquote p{margin:0}
+@media(max-width:560px){.task{grid-template-columns:44px 1fr}.task .num{font-size:2rem}}
+main .wrap,main{min-width:0}
+.tick{text-align:center}
+.tick input{width:22px;height:22px;accent-color:var(--cobalt);cursor:pointer}
+blockquote p{margin:0}
+main .wrap,main{min-width:0}
+.tick{text-align:center}
+.tick input{width:22px;height:22px;accent-color:var(--cobalt);cursor:pointer}
+blockquote p{margin:0}
+header a{color:#fff}
+</style>
+</head>
+<body>
+<nav class="nav" id="site-nav" aria-label="Main navigation">
+  <div class="wrap bar">
+    <a class="logo" href="https://schooloffreelancing.com/" aria-label="School Of Freelancing Home"><b><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></b>School Of Freelancing</a>
+    <ul class="links" id="links" role="list">
+      <li><a href="https://schooloffreelancing.com/freelancing-training" aria-current="true">Freelancing Training</a></li>
+      <li><a href="https://schooloffreelancing.com/project-support">Project Support</a></li>
+      <li><a href="https://schooloffreelancing.com/resource-center/testimonials">Testimonials</a></li>
+      <li><a href="https://schooloffreelancing.com/about-us">About Us</a></li>
+      <li><a href="https://schooloffreelancing.com/contact-us" class="cta">Contact Us</a></li>
+    </ul>
+    <button class="burger" id="burger" type="button" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><span aria-hidden="true">&#9776;</span></button>
+  </div>
+</nav>
+<header><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol role="list">
+<li><a href="https://schooloffreelancing.com/">Home</a></li>
+<li><a href="https://schooloffreelancing.com/freelancing-training">All Training</a></li>
+<li><a href="/freelancing-training/linux-freelancing-training">Linux Freelancing Training</a></li>
+<li><span aria-current="page">Session 29</span></li>
+</ol>
+</nav>
+<h1>Ruby on Rails Production Deployment on Linux</h1>
+<p class="meta">Session 29. Deploy Ruby on Rails on an Ubuntu VPS with a domain and SSL, then build a portfolio, demo video and social campaign. Two hours at most, plus an independent lab.</p>
+</div></header>
+<div class="progressbar"><div class="wrap"><progress id="prog" max="5" value="0" aria-label="Task progress"></progress><span class="count" id="count" aria-live="polite">0 of 5 tasks done</span></div></div>
+<main class="wrap">
+<h2>Session objectives</h2>
+<p>By the end of this session, learners should be able to:</p>
+<ol>
+<li>Prepare an Ubuntu Linux server for Ruby on Rails deployment.</li>
+<li>Install and configure a compatible Ruby and Rails environment.</li>
+<li>Configure PostgreSQL for production.</li>
+<li>Deploy a functional Rails application using Puma and Nginx.</li>
+<li>Connect a custom domain and configure SSL/TLS.</li>
+<li>Prepare a professional technical project portfolio.</li>
+<li>Create a service demonstration video.</li>
+<li>Develop promotional content for relevant social channels.</li>
+<li>Present technical services professionally to potential clients.</li>
+</ol>
+<h2>Simulated client requirements</h2>
+<p>The client requires a developer to:</p>
+<ul>
+<li>Deploy a Ruby on Rails application on an Ubuntu Linux VPS.</li>
+<li>Configure PostgreSQL and production application dependencies.</li>
+<li>Configure Puma, systemd and Nginx.</li>
+<li>Connect the application to a custom domain.</li>
+<li>Enable HTTPS using SSL/TLS.</li>
+<li>Test application functionality and service availability.</li>
+<li>Prepare a project portfolio with implementation evidence.</li>
+<li>Produce a professional service demonstration video.</li>
+<li>Develop social media content to promote the completed service.</li>
+</ul>
+<h2>Hands-on implementation</h2>
+<section class="task" id="task-1" aria-labelledby="t1">
+<span class="num" aria-hidden="true">1</span>
+<div><h3 id="t1"><span class="vh">Task 1: </span>Ubuntu Linux and Ruby on Rails Setup</h3><ul>
+<li>Inspect VPS resources, operating system and network connectivity.</li>
+<li>Configure SSH access and a dedicated deployment user.</li>
+<li>Prepare application directories and Linux permissions.</li>
+<li>Install a compatible Ruby runtime, RubyGems and Bundler.</li>
+<li>Install application dependencies.</li>
+<li>Verify Rails application compatibility and environment configuration.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="1"> Task 1 done</label></div>
+</section>
+<section class="task" id="task-2" aria-labelledby="t2">
+<span class="num" aria-hidden="true">2</span>
+<div><h3 id="t2"><span class="vh">Task 2: </span>PostgreSQL and Application Deployment</h3><ul>
+<li>Install and configure PostgreSQL.</li>
+<li>Create a dedicated production database and database user.</li>
+<li>Configure Rails database connectivity and credentials.</li>
+<li>Deploy application files using Git.</li>
+<li>Configure production environment settings.</li>
+<li>Run database migrations and verify application functionality.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="2"> Task 2 done</label></div>
+</section>
+<section class="task" id="task-3" aria-labelledby="t3">
+<span class="num" aria-hidden="true">3</span>
+<div><h3 id="t3"><span class="vh">Task 3: </span>Puma, Nginx and Production Services</h3><ul>
+<li>Configure Puma as the Rails application server.</li>
+<li>Create a systemd service for application management.</li>
+<li>Configure Nginx as a reverse proxy.</li>
+<li>Configure service permissions and environment variables.</li>
+<li>Verify application startup, restart and server reboot recovery.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="3"> Task 3 done</label></div>
+</section>
+<section class="task" id="task-4" aria-labelledby="t4">
+<span class="num" aria-hidden="true">4</span>
+<div><h3 id="t4"><span class="vh">Task 4: </span>Domain and SSL/TLS Configuration</h3><ul>
+<li>Configure domain DNS records.</li>
+<li>Point the domain to the VPS public IP address.</li>
+<li>Configure Nginx virtual host settings.</li>
+<li>Install and verify an SSL/TLS certificate.</li>
+<li>Enable HTTPS and test public application access.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="4"> Task 4 done</label></div>
+</section>
+<section class="task" id="task-5" aria-labelledby="t5">
+<span class="num" aria-hidden="true">5</span>
+<div><h3 id="t5"><span class="vh">Task 5: </span>Production Testing and Security</h3><ul>
+<li>Review Rails, Nginx and systemd logs.</li>
+<li>Protect application credentials and database passwords.</li>
+<li>Apply least-privilege permissions.</li>
+<li>Verify database operations and application routes.</li>
+<li>Prepare database backup and recovery procedures.</li>
+<li>Test service recovery after restart.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="5"> Task 5 done</label></div>
+</section>
+<h2>Project portfolio development</h2>
+<p>Create a professional project portfolio demonstrating the completed Rails deployment.</p>
+<p><strong>Required portfolio sections:</strong></p>
+<ol>
+<li>Project title and overview.</li>
+<li>Client requirements and project objectives.</li>
+<li>Technology stack and infrastructure architecture.</li>
+<li>Ubuntu Linux server deployment process.</li>
+<li>Ruby on Rails and PostgreSQL configuration.</li>
+<li>Puma, systemd and Nginx configuration.</li>
+<li>Domain and SSL/TLS implementation.</li>
+<li>Application functionality and testing results.</li>
+<li>Security and backup considerations.</li>
+<li>Project screenshots and demonstration video.</li>
+<li>Technical service description and project deliverables.</li>
+</ol>
+<p><strong>Portfolio requirement:</strong> Use a GitHub repository or professional portfolio page with a clear README.md, screenshots and deployment documentation. Use a simulated project or obtain client permission before publishing real client information, domains, configurations or screenshots.</p>
+<h2>Service demonstration video</h2>
+<p>Produce a professional video presenting the Ruby on Rails deployment service.</p>
+<p><strong>Suggested video title:</strong> Ruby on Rails Production Deployment on Ubuntu Linux</p>
+<p><strong>Video content:</strong></p>
+<ul>
+<li>Introduce the project and client requirements.</li>
+<li>Explain the Linux server and application architecture.</li>
+<li>Demonstrate the Rails application running through its domain.</li>
+<li>Show HTTPS and certificate verification.</li>
+<li>Demonstrate application functionality.</li>
+<li>Explain the PostgreSQL, Puma and Nginx deployment.</li>
+<li>Present the completed project portfolio.</li>
+<li>Conclude with the technical services offered.</li>
+</ul>
+<p><strong>Video deliverables:</strong></p>
+<ul>
+<li>Clear title and description.</li>
+<li>Professional thumbnail.</li>
+<li>Screen recording with understandable narration.</li>
+<li>Relevant technical screenshots.</li>
+<li>Service-focused presentation and call to action.</li>
+</ul>
+<h2>Social channel marketing</h2>
+<p>Prepare a coordinated promotional campaign to present the completed project and attract relevant technical clients.</p>
+<p><strong>Target audiences:</strong></p>
+<ul>
+<li>Businesses requiring Ruby on Rails developers.</li>
+<li>Startups deploying Rails applications.</li>
+<li>Companies needing Linux VPS administration.</li>
+<li>Organizations requiring application deployment and maintenance.</li>
+</ul>
+<p><strong>Marketing activities:</strong></p>
+<ol>
+<li>Prepare a professional project announcement.</li>
+<li>Publish a portfolio presentation with relevant screenshots.</li>
+<li>Share the service demonstration video.</li>
+<li>Prepare a technical post explaining Rails production deployment.</li>
+<li>Create a concise service description highlighting deliverables.</li>
+<li>Prepare relevant technical keywords and hashtags.</li>
+<li>Identify suitable technology communities and professional channels.</li>
+<li>Develop a consistent posting and content-update plan.</li>
+</ol>
+<p><strong>Suggested promotional message:</strong></p>
+<p>"Need your Ruby on Rails application deployed on a Linux VPS? I provide production deployment support covering Ruby, Rails, PostgreSQL, Puma, Nginx, domain configuration and SSL/TLS. Explore the project portfolio to see the deployment workflow and technical deliverables."</p>
+<p><strong>Marketing standards:</strong></p>
+<ul>
+<li>Publish only genuine implementation evidence.</li>
+<li>Do not claim client experience, testimonials or project results that cannot be verified.</li>
+<li>Do not disclose confidential client information.</li>
+<li>Use authorized accounts and follow each platform's eligibility and publishing policies.</li>
+</ul>
+<h2>Client delivery and acceptance criteria</h2>
+<p>The simulated client should receive:</p>
+<ul>
+<li>Working Ruby on Rails application.</li>
+<li>Configured PostgreSQL database.</li>
+<li>Operational Puma and systemd services.</li>
+<li>Nginx reverse proxy configuration.</li>
+<li>Custom domain with valid HTTPS.</li>
+<li>Deployment and maintenance documentation.</li>
+<li>Project portfolio with screenshots.</li>
+<li>Professional service demonstration video.</li>
+<li>Social-channel promotional content.</li>
+</ul>
+<p><strong>Acceptance Criteria:</strong> The Rails application must work through the configured domain over HTTPS, database operations must be functional, services must recover after restart, and the portfolio and marketing materials must accurately demonstrate the completed work.</p>
+<h2>Two-hour training schedule</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th style="text-align: right;">Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client requirements and deployment architecture</td>
+<td style="text-align: right;">10 minutes</td>
+</tr>
+<tr>
+<td>Ubuntu Linux and Ruby environment</td>
+<td style="text-align: right;">20 minutes</td>
+</tr>
+<tr>
+<td>PostgreSQL and Rails deployment</td>
+<td style="text-align: right;">20 minutes</td>
+</tr>
+<tr>
+<td>Puma, systemd and Nginx</td>
+<td style="text-align: right;">15 minutes</td>
+</tr>
+<tr>
+<td>Domain, DNS and SSL/TLS</td>
+<td style="text-align: right;">15 minutes</td>
+</tr>
+<tr>
+<td>Production testing and security</td>
+<td style="text-align: right;">10 minutes</td>
+</tr>
+<tr>
+<td>Project portfolio development</td>
+<td style="text-align: right;">10 minutes</td>
+</tr>
+<tr>
+<td>Service video and social marketing</td>
+<td style="text-align: right;">10 minutes</td>
+</tr>
+<tr>
+<td>Questions, review and mentor feedback</td>
+<td style="text-align: right;">10 minutes</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>120 minutes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Independent practical lab</h2>
+<p>Complete a separate Ruby on Rails deployment project and prepare its portfolio and marketing materials.</p>
+<p><strong>Practical requirements:</strong></p>
+<ol>
+<li>Deploy a Rails application on an Ubuntu Linux VPS.</li>
+<li>Configure PostgreSQL, Puma, systemd and Nginx.</li>
+<li>Connect a custom domain and enable HTTPS.</li>
+<li>Test application functionality and service recovery.</li>
+<li>Create a GitHub project repository with README.md.</li>
+<li>Prepare a portfolio presentation with implementation screenshots.</li>
+<li>Record a service demonstration video.</li>
+<li>Prepare promotional posts for relevant social channels.</li>
+<li>Organize the final deliverables into a professional project presentation.</li>
+</ol>
+<h2>Mentor assessment: 100 points</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Assessment Area</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ubuntu Linux and Ruby environment</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Rails application deployment</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>PostgreSQL configuration</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Puma, systemd and Nginx</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Domain, DNS and SSL/TLS</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Production security and testing</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Project portfolio quality</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Service demonstration video</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Social-channel marketing content</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Technical documentation and presentation</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Completion checklist</h2>
+<ul class="checklist" role="list"><li><label><input type="checkbox" data-check="1"> Ubuntu Linux server prepared.</label></li><li><label><input type="checkbox" data-check="2"> Ruby and Rails environment configured.</label></li><li><label><input type="checkbox" data-check="3"> PostgreSQL database operational.</label></li><li><label><input type="checkbox" data-check="4"> Rails application deployed.</label></li><li><label><input type="checkbox" data-check="5"> Puma and systemd configured.</label></li><li><label><input type="checkbox" data-check="6"> Nginx reverse proxy operational.</label></li><li><label><input type="checkbox" data-check="7"> Domain DNS configured.</label></li><li><label><input type="checkbox" data-check="8"> SSL/TLS and HTTPS verified.</label></li><li><label><input type="checkbox" data-check="9"> Application security and recovery tested.</label></li><li><label><input type="checkbox" data-check="10"> GitHub project repository prepared.</label></li><li><label><input type="checkbox" data-check="11"> Project portfolio completed.</label></li><li><label><input type="checkbox" data-check="12"> Service demonstration video recorded.</label></li><li><label><input type="checkbox" data-check="13"> Social-channel marketing content prepared.</label></li><li><label><input type="checkbox" data-check="14"> Final project presentation completed.</label></li></ul>
+<h2>Expected deliverables</h2>
+<ol>
+<li>Production-ready Ruby on Rails deployment demonstration.</li>
+<li>Ubuntu Linux server and domain configuration.</li>
+<li>PostgreSQL, Puma, systemd and Nginx configuration.</li>
+<li>Valid HTTPS application access.</li>
+<li>GitHub repository with README.md.</li>
+<li>Professional project portfolio.</li>
+<li>Service demonstration video.</li>
+<li>Social-channel promotional content.</li>
+<li>Technical documentation and client handover checklist.</li>
+</ol>
+<p><strong>Final Learning Outcome:</strong> Learners complete a simulated freelance Ruby on Rails deployment project and turn the technical implementation into a documented portfolio, service demonstration and professional marketing presentation.</p>
+<div class="next">
+<p>Finish all tasks and pass your mentor’s review before you start Session 30.</p>
+<a href="/freelancing-training/linux-freelancing-training/session-30/">Open Session 30</a>
+</div>
+</main>
+<footer id="site-footer">
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <a href="/" class="logo"><b><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"></path></svg></b>School Of Freelancing</a>
+          <p style="margin-top:16px">Linux &amp; AI-native training for freelancers and elite professional support for businesses. Founded in <time datetime="2015-02-02">2015</time> by <strong><a href="https://www.linkedin.com/in/anythinglinux/" target="_blank" rel="author noopener noreferrer">Karim (Masum)</a></strong>, Government-Verified Freelancer.</p>
+          <div class="soc">
+            <a href="https://www.facebook.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">Facebook</a> <a href="https://www.linkedin.com/company/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">LinkedIn</a> <a href="https://www.youtube.com/@SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">YouTube</a> <a href="https://x.com/SchoolOfFreelan" target="_blank" rel="me noopener noreferrer">X</a> <a rel="me noopener noreferrer" href="https://mastodon.social/@schooloffreelancing" target="_blank">Mastodon</a> <a href="https://github.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">GitHub</a> <a href="https://gitlab.com/AnythingLinux/school-of-freelancing" target="_blank" rel="me noopener noreferrer">GitLab</a>
+          </div>
+        </div>
+        <nav aria-label="Footer: Freelancing Training">
+          <h3>Freelancing Training</h3>
+          <ul>
+            <li><a href="/freelancing-training/hermes-agent-training">Hermes Agent Training</a></li>
+            <li><a href="/freelancing-training/fusionpbx-training">FusionPBX VoIP Training</a></li>
+            <li><a href="/freelancing-training/telnyx-sms-api-training">Telnyx SMS API Training</a></li>
+            <li><a href="/freelancing-training/openai-training">OpenAI Developer Training</a></li>
+            <li><a href="/freelancing-training/claude-training">Claude Developer Training</a></li>
+            <li><a href="/freelancing-training/twilio-sms-api-training">Twilio Developer Training</a></li>
+            <li><a href="/freelancing-training">View All Training</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Project Support">
+          <h3>Project Support</h3>
+          <ul>
+            <li><a href="/project-support/telnyx-voip-setup">Telnyx SIP Trunking</a></li>
+            <li><a href="/project-support/odysseus-ai-setup">Odysseus AI Support</a></li>
+            <li><a href="/project-support/linux-server-support">Linux Server Support</a></li>
+            <li><a href="/project-support/ubuntu-linux-support">Ubuntu Linux Support</a></li>
+            <li><a href="/project-support/voice-ai-agent-setup">Voice AI Agent Setup</a></li>
+            <li><a href="/project-support/goautodial-voip-setup">GOautodial VoIP Support</a></li>
+            <li><a href="/project-support">View All Support</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Legal and Resources">
+          <h3>Legal &amp; Resources</h3>
+          <ul>
+            <li><a href="/resource-center/faqs">FAQs</a></li>
+            <li><a href="/locations">Locations</a></li>
+            <li><a href="/legal/refund-policy">Refund Policy</a></li>
+            <li><a href="/legal/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/resource-center">Resource Center</a></li>
+            <li><a href="/legal/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/legal/credential-verification">Credential Verification</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copy">© <time datetime="2015">2015</time>-<time datetime="2027">2027</time> by School Of Freelancing.</p>
+    </div>
+  </footer>
+<script>
+(function(){
+var burger=document.getElementById('burger'),links=document.getElementById('links');
+function closeMenu(){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+burger.addEventListener('click',function(){burger.setAttribute('aria-expanded',String(links.classList.toggle('open')))});
+links.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();burger.focus()}});
+var boxes=[].slice.call(document.querySelectorAll('[data-task]')),bar=document.getElementById('prog'),count=document.getElementById('count'),KEY='sof-session-29',saved=[];
+try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function update(){var d=boxes.filter(function(b){return b.checked}).map(function(b){return b.dataset.task});bar.value=d.length;count.textContent=d.length+' of '+boxes.length+' tasks done';try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+boxes.forEach(function(b){b.checked=saved.indexOf&&saved.indexOf(b.dataset.task)>-1;b.addEventListener('change',update)});
+update();
+var checks=[].slice.call(document.querySelectorAll('[data-check]')),CK='sof-session-29-checklist',ticked=[];
+try{ticked=JSON.parse(localStorage.getItem(CK))||[]}catch(e){}
+checks.forEach(function(c){c.checked=ticked.indexOf&&ticked.indexOf(c.dataset.check)>-1;c.addEventListener('change',function(){try{localStorage.setItem(CK,JSON.stringify(checks.filter(function(x){return x.checked}).map(function(x){return x.dataset.check})))}catch(e){}})});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 4: YouTube Channel Setup | School Of Freelancing</title>
+<meta name="description" content="Session 4 of Linux freelancing training: YouTube policies, channel setup, technical video production, publishing, SEO and analytics.">
+<link rel="canonical" href="https://schooloffreelancing.com/freelancing-training/linux-freelancing-training/session-04/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ECEFF2;--ink:#0C1118;--cobalt:#1F3BFF;--green:#2BD576;--muted:#475160;--line:#C3CAD2;--mono:ui-monospace,'Ubuntu Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.6 'Ubuntu',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(860px,100% - 40px);margin-inline:auto}
+a{color:var(--cobalt);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{background:var(--cobalt);color:#fff;padding:56px 0 64px}
+header a,header :focus-visible{color:#fff;outline-color:#fff}
+.crumbs{font-size:.95rem;margin-bottom:34px}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px}
+.crumbs li+li::before{content:"/" / "";margin-right:10px;opacity:.7}
+.crumbs a{display:inline-block;padding:4px 0;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs [aria-current]{display:inline-block;padding:4px 0;font-weight:700}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:12em}
+.meta{margin-top:18px;font-size:1.15rem}
+.term{margin-top:40px;background:var(--ink);border-radius:10px;padding:24px}
+.term label{display:block;font-weight:700;margin-bottom:8px}
+.term input{width:100%;max-width:320px;font:1rem var(--mono);padding:11px 12px;border:1px solid #6B7889;border-radius:6px;background:#18202A;color:#fff}
+.term input::placeholder{color:#9AA6B6}
+.cmd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;font:clamp(1.05rem,3.4vw,1.6rem)/1.4 var(--mono);color:var(--green)}
+.cmd code::before{content:"$ " / "";color:#9AA6B6}
+button{font-family:inherit;font-size:.95rem;font-weight:700;padding:11px 18px;border-radius:6px;border:2px solid #fff;background:#fff;color:var(--ink);cursor:pointer}
+.hint{font-size:.95rem;color:#C9D1DB;margin-top:10px}
+.progressbar{position:sticky;top:72px;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.progressbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+progress{flex:1;height:10px;appearance:none;border:0;background:var(--paper);border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--paper)}
+progress::-webkit-progress-value{background:var(--cobalt);transition:width .25s}
+progress::-moz-progress-bar{background:var(--cobalt)}
+.count{font-weight:700;white-space:nowrap}
+main{padding:56px 0 72px}
+main h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:56px 0 20px}
+main h2:first-child{margin-top:0}
+.goals{padding-left:22px}
+.goals li,.assess li{margin-bottom:6px}
+.task{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-top:2px solid var(--ink)}
+.num{font-size:3.2rem;font-weight:800;line-height:1;color:var(--cobalt)}
+.task h3{font-size:1.4rem;margin-bottom:12px}
+.task ul{padding-left:20px}
+.task li{margin-bottom:8px;max-width:68ch}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--cobalt)}
+.task:has(:checked) .num{color:#137A43}
+.assess{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 24px 18px 48px}
+.next{margin-top:24px}
+.next p{margin-bottom:20px}
+.next a{display:inline-block;background:var(--cobalt);color:#fff;font-weight:700;padding:13px 22px;border-radius:6px;text-decoration:none}
+.next a:hover{background:var(--ink)}
+#site-footer :focus-visible{outline-color:#fff}
+@media(max-width:560px){.task{grid-template-columns:36px 1fr;gap:10px}.num{font-size:2.2rem}.term{padding:18px}.cmd code{flex-basis:100%;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* site menu and footer */
+ul[role=list],#site-footer ul{list-style:none}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap,#site-footer .wrap{width:min(1160px,100% - 48px)}
+.nav a,#site-footer a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;white-space:nowrap}
+.logo b{width:34px;height:34px;border-radius:6px;background:var(--cobalt);display:grid;place-items:center;flex:none}
+.logo svg{width:18px;height:18px;fill:#fff}
+.links{display:flex;gap:6px;align-items:center}
+.links a{display:block;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.97rem}
+.nav .links a:hover{background:var(--ink);color:#fff}
+.nav .links a[aria-current]{background:#DEE3E8}
+.nav .links a[aria-current]:hover{background:var(--ink)}
+.nav .links a.cta{margin-left:8px;padding:11px 22px;background:var(--cobalt);color:#fff}
+.nav .links a.cta:hover{background:var(--ink)}
+.burger{display:none;width:46px;height:46px;padding:0;border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font-size:1.2rem}
+.burger[aria-expanded=true]{background:var(--ink);color:#fff}
+#site-footer{background:var(--ink);color:#C9D1DB;padding:64px 0 32px;border-top:1px solid #2A3440}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px}
+.fg p{font-size:.95rem;margin-bottom:14px}
+.fg h3{color:#fff;font-size:1.05rem;margin-bottom:16px}
+.fg li a{display:inline-block;padding:4px 0;font-size:.95rem}
+#site-footer .logo,#site-footer strong,#site-footer a:hover{color:#fff}
+#site-footer p a{text-decoration:underline;text-underline-offset:3px}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.soc a{padding:7px 13px;border-radius:4px;border:1px solid #3A4552;font-size:.85rem}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid #2A3440;font-size:.88rem}
+@media(max-width:1000px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;padding:10px 16px 16px;box-shadow:0 18px 30px rgba(12,17,24,.16)}
+.links.open{display:flex}.burger{display:block}
+.nav .links a.cta{margin:8px 0 0;text-align:center}
+}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+@media(max-width:360px){.logo{font-size:.95rem}}
+
+/* session 2 content */
+main h3{font-size:1.4rem;margin:32px 0 14px}
+.task h3{margin-top:0}
+.task p{margin:14px 0 8px;max-width:68ch}
+.task ol,.goals{padding-left:22px}
+main>p{margin:12px 0;max-width:68ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+th{background:#DEE3E8}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.task .num{font-size:2.6rem}
+.checklist input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--cobalt)}
+.task>div{min-width:0}
+</style>
+</head>
+<body>
+<nav class="nav" id="site-nav" aria-label="Main navigation">
+  <div class="wrap bar">
+    <a class="logo" href="https://schooloffreelancing.com/" aria-label="School Of Freelancing Home"><b><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></b>School Of Freelancing</a>
+    <ul class="links" id="links" role="list">
+      <li><a href="https://schooloffreelancing.com/freelancing-training" aria-current="true">Freelancing Training</a></li>
+      <li><a href="https://schooloffreelancing.com/project-support">Project Support</a></li>
+      <li><a href="https://schooloffreelancing.com/resource-center/testimonials">Testimonials</a></li>
+      <li><a href="https://schooloffreelancing.com/about-us">About Us</a></li>
+      <li><a href="https://schooloffreelancing.com/contact-us" class="cta">Contact Us</a></li>
+    </ul>
+    <button class="burger" id="burger" type="button" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><span aria-hidden="true">&#9776;</span></button>
+  </div>
+</nav>
+<header><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol role="list">
+<li><a href="https://schooloffreelancing.com/">Home</a></li>
+<li><a href="https://schooloffreelancing.com/freelancing-training">All Training</a></li>
+<li><a href="/freelancing-training/linux-freelancing-training">Linux Freelancing Training</a></li>
+<li><span aria-current="page">Session 04</span></li>
+</ol>
+</nav>
+<h1>YouTube channel setup</h1>
+<p class="meta">Session 4. Two hours at most, with hands-on training, video production, publishing and mentor assessment.</p>
+</div></header>
+<div class="progressbar"><div class="wrap"><progress id="prog" max="9" value="0" aria-label="Task progress"></progress><span class="count" id="count" aria-live="polite">0 of 9 tasks done</span></div></div>
+<main class="wrap">
+<h2>What you will learn</h2>
+<p>By the end of this session, eligible learners should understand how to:</p>
+<ol class="goals">
+<li>Understand YouTube channel requirements, platform policies and creator responsibilities.</li>
+<li>Navigate YouTube Studio and identify its essential features.</li>
+<li>Prepare a professional YouTube channel identity and configuration.</li>
+<li>Plan a client-focused technical service video demonstrating Ubuntu Linux server deployment on DigitalOcean.</li>
+<li>Understand the complete video upload and publishing workflow.</li>
+<li>Optimize video titles, descriptions, keywords and metadata using vidIQ and TubeBuddy.</li>
+<li>Review video performance through YouTube Analytics.</li>
+</ol>
+<h2>Session tasks</h2>
+<section class="task" id="task-1" aria-labelledby="t1">
+<span class="num" aria-hidden="true">1</span>
+<div><h3 id="t1"><span class="vh">Task 1: </span>YouTube Platform Requirements and Policies</h3>
+<p><strong>Objective:</strong> Understand YouTube requirements and responsibilities before managing or publishing content.</p>
+<p>Research account and channel eligibility, Community Guidelines, copyright and Content ID, monetization eligibility, visibility settings, audience classification, privacy and security, misleading metadata, spam, and creator responsibilities.</p>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Prepare a YouTube policy research document.</li>
+<li>Explain copyright claims versus copyright strikes.</li>
+<li>Explain Public, Unlisted and Private visibility.</li>
+<li>Identify at least five publishing mistakes to avoid.</li>
+</ul>
+<p><strong>Important:</strong> Learners must meet applicable platform age and account requirements. Where independent account management or publishing is not permitted, use instructor-provided examples and demonstrations. An eligible channel owner must perform required account actions. Never share passwords or authentication codes.</p>
+<label class="done"><input type="checkbox" data-task="1"> Task 1 done</label></div>
+</section>
+<section class="task" id="task-2" aria-labelledby="t2">
+<span class="num" aria-hidden="true">2</span>
+<div><h3 id="t2"><span class="vh">Task 2: </span>YouTube Channel and YouTube Studio Navigation</h3>
+<p><strong>Objective:</strong> Understand the channel interface and essential YouTube Studio features.</p>
+<p>Research and identify: dashboard, channel customization and branding, channel description and basic information, content management, video details and metadata, playlists, subtitles and captions, copyright, analytics, comments and community management, settings and permissions.</p>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Prepare a YouTube Studio navigation worksheet identifying at least 12 features.</li>
+<li>Explain the purpose of each feature.</li>
+<li>Prepare a channel management workflow diagram or written workflow.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="2"> Task 2 done</label></div>
+</section>
+<section class="task" id="task-3" aria-labelledby="t3">
+<span class="num" aria-hidden="true">3</span>
+<div><h3 id="t3"><span class="vh">Task 3: </span>Professional YouTube Channel Branding and Configuration</h3>
+<p><strong>Objective:</strong> Prepare a professional channel identity for technical services and educational content.</p>
+<p>Research the channel name and handle, logo/profile image, banner, description, contact and business information where appropriate, channel links, homepage layout, featured video or trailer, content categories and playlists.</p>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Proposed channel name and handle.</li>
+<li>Logo and banner design concepts.</li>
+<li>Professional channel description and target audience.</li>
+<li>Main content categories and three proposed video topics.</li>
+<li>Channel homepage layout plan.</li>
+</ul>
+<p><strong>Expected Outcome:</strong> A consistent channel identity focused on Linux, cloud infrastructure, technical education and IT project support.</p>
+<label class="done"><input type="checkbox" data-task="3"> Task 3 done</label></div>
+</section>
+<section class="task" id="task-4" aria-labelledby="t4">
+<span class="num" aria-hidden="true">4</span>
+<div><h3 id="t4"><span class="vh">Task 4: </span>Plan a Client-Focused Technical Service Video</h3>
+<p><strong>Objective:</strong> Develop a practical technical service video demonstrating a real service offering.</p>
+<p><strong>Required video topic:</strong> Ubuntu Linux Server Deployment on DigitalOcean Following Best Practices</p>
+<p><strong>Suggested YouTube title (under 60 characters):</strong></p>
+<p><strong>Deploy Ubuntu Server on DigitalOcean: Best Practices</strong></p>
+<p><strong>Target Audience:</strong> Small and medium-sized businesses, startup founders, website owners, developers, freelancers and organizations requiring Linux server deployment and infrastructure support.</p>
+<p><strong>Client Problems to Address:</strong></p>
+<ol>
+<li>Need for an Ubuntu Linux cloud server.</li>
+<li>Difficulty selecting and deploying a DigitalOcean Droplet.</li>
+<li>Incomplete server configuration.</li>
+<li>SSH access and administrative user configuration.</li>
+<li>Basic firewall and server security configuration.</li>
+<li>Server update and maintenance requirements.</li>
+<li>Lack of deployment documentation and verification.</li>
+</ol>
+<p><strong>Video Content Structure:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction</td>
+<td>Introduce the Ubuntu server deployment service and client problem.</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>Explain the DigitalOcean account, Ubuntu image and server resource requirements.</td>
+</tr>
+<tr>
+<td>Droplet Deployment</td>
+<td>Demonstrate the Ubuntu Droplet deployment workflow.</td>
+</tr>
+<tr>
+<td>Initial Configuration</td>
+<td>Explain SSH access, administrative user setup and system updates.</td>
+</tr>
+<tr>
+<td>Security Configuration</td>
+<td>Demonstrate appropriate SSH security practices and firewall configuration.</td>
+</tr>
+<tr>
+<td>Server Verification</td>
+<td>Verify connectivity, system information, services and firewall status.</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>Explain deployment documentation and handover.</td>
+</tr>
+<tr>
+<td>Service Introduction</td>
+<td>Explain how professional Ubuntu server deployment support can help clients.</td>
+</tr>
+<tr>
+<td>Call to Action</td>
+<td>Invite viewers to review service information or contact the provider.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Technical Demonstration Requirements:</strong> Ubuntu server deployment, DigitalOcean Droplet configuration, SSH connectivity, administrative user and sudo configuration, package updates, basic firewall configuration, essential security practices, deployment verification and technical documentation.</p>
+<p><strong>Practical Deliverables:</strong></p>
+<ol>
+<li>Final video title.</li>
+<li>Video objective and target audience.</li>
+<li>Client problem statement.</li>
+<li>Technical requirements.</li>
+<li>Video script or outline.</li>
+<li>Screen-recording plan.</li>
+<li>Thumbnail concept.</li>
+<li>Description draft.</li>
+<li>Call-to-action statement.</li>
+</ol>
+<p><strong>Security and Accuracy Requirements:</strong></p>
+<ul>
+<li>Use a test environment or an authorized server.</li>
+<li>Never expose passwords, private SSH keys, API tokens or other credentials.</li>
+<li>Do not display confidential client information.</li>
+<li>Validate technical commands before demonstrating them.</li>
+<li>Do not claim that a server is completely secure or guaranteed to remain available.</li>
+<li>Ensure firewall and SSH settings suit the actual server environment.</li>
+<li>Do not modify a production server without authorization.</li>
+</ul>
+<label class="done"><input type="checkbox" data-task="4"> Task 4 done</label></div>
+</section>
+<section class="task" id="task-5" aria-labelledby="t5">
+<span class="num" aria-hidden="true">5</span>
+<div><h3 id="t5"><span class="vh">Task 5: </span>Video Recording, Editing and YouTube Publishing</h3>
+<p><strong>Objective:</strong> Understand technical video production and the YouTube publishing workflow.</p>
+<p><strong>Part A — Video Production</strong></p>
+<p>Research and practice screen recording for Linux terminal demonstrations, recording a DigitalOcean deployment walkthrough, clear narration, logical video sections, editing unnecessary pauses, readable text labels, professional thumbnails and technical accuracy review.</p>
+<p><strong>Part B — Video Publishing Through YouTube Studio</strong></p>
+<ol>
+<li>Open YouTube Studio.</li>
+<li>Select Create and Upload videos.</li>
+<li>Select the final video file.</li>
+<li>Enter the title and description.</li>
+<li>Upload a suitable thumbnail.</li>
+<li>Select or create a relevant playlist.</li>
+<li>Complete audience classification.</li>
+<li>Configure age restrictions when applicable.</li>
+<li>Add subtitles or captions.</li>
+<li>Add chapters where appropriate.</li>
+<li>Review copyright checks.</li>
+<li>Select the appropriate visibility option.</li>
+<li>Publish or schedule when authorized.</li>
+<li>Verify the published video URL and public-facing information.</li>
+</ol>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Completed video recording or production-ready video file.</li>
+<li>Finalized title and description.</li>
+<li>Professional thumbnail.</li>
+<li>Publishing checklist.</li>
+<li>Video URL when an eligible channel owner has published the video.</li>
+</ul>
+<p>Where the learner cannot independently publish, complete a supervised publishing simulation. The eligible channel owner performs the actual publishing action.</p>
+<label class="done"><input type="checkbox" data-task="5"> Task 5 done</label></div>
+</section>
+<section class="task" id="task-5C" aria-labelledby="t5C">
+<span class="num" aria-hidden="true">5C</span>
+<div><h3 id="t5C"><span class="vh">Task 5C: </span>Video SEO Optimization Using vidIQ</h3>
+<p><strong>Objective:</strong> Research video keywords and improve metadata using vidIQ.</p>
+<p>Research available keyword research, search-term suggestions, keyword relevance and competition indicators, title suggestions, description optimization, tag suggestions, competitor research, optimization recommendations and SEO feedback.</p>
+<p><strong>Practical Exercise:</strong> Use the required topic, “Deploy Ubuntu Server on DigitalOcean: Best Practices”. Prepare a primary keyword, secondary keywords, search-intent analysis, three alternative titles, optimized description, relevant tags and thumbnail text concept.</p>
+<p><strong>Expected Deliverable:</strong> A vidIQ optimization report or documented worksheet.</p>
+<label class="done"><input type="checkbox" data-task="5C"> Task 5C done</label></div>
+</section>
+<section class="task" id="task-5D" aria-labelledby="t5D">
+<span class="num" aria-hidden="true">5D</span>
+<div><h3 id="t5D"><span class="vh">Task 5D: </span>Video SEO Optimization Using TubeBuddy</h3>
+<p><strong>Objective:</strong> Understand TubeBuddy keyword research and metadata optimization.</p>
+<p>Research available Keyword Explorer, keyword suggestions, search volume and competition indicators, SEO Studio, title and description optimization, tag recommendations, SEO feedback, competitor and topic research.</p>
+<p><strong>Practical Exercise:</strong> Use the same video topic and compare TubeBuddy recommendations with vidIQ findings. Prepare keyword research results, recommended title, optimized description, relevant tags, metadata improvement recommendations and a TubeBuddy report or worksheet.</p>
+<label class="done"><input type="checkbox" data-task="5D"> Task 5D done</label></div>
+</section>
+<section class="task" id="task-5E" aria-labelledby="t5E">
+<span class="num" aria-hidden="true">5E</span>
+<div><h3 id="t5E"><span class="vh">Task 5E: </span>vidIQ and TubeBuddy Comparison</h3>
+<p><strong>Objective:</strong> Compare both tools and make evidence-based optimization decisions.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Evaluation Area</th>
+<th>vidIQ</th>
+<th>TubeBuddy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyword research</td>
+<td>Record findings</td>
+<td>Record findings</td>
+</tr>
+<tr>
+<td>Keyword suggestions</td>
+<td>Record findings</td>
+<td>Record findings</td>
+</tr>
+<tr>
+<td>Title recommendations</td>
+<td>Record findings</td>
+<td>Record findings</td>
+</tr>
+<tr>
+<td>Description optimization</td>
+<td>Record findings</td>
+<td>Record findings</td>
+</tr>
+<tr>
+<td>Tag recommendations</td>
+<td>Record findings</td>
+<td>Record findings</td>
+</tr>
+<tr>
+<td>SEO feedback</td>
+<td>Record findings</td>
+<td>Record findings</td>
+</tr>
+<tr>
+<td>Useful recommendations</td>
+<td>Record findings</td>
+<td>Record findings</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Practical Deliverables:</strong></p>
+<ol>
+<li>Submit both optimization reports or worksheets.</li>
+<li>Identify the most relevant primary keyword.</li>
+<li>Select a final title based on relevance and clarity.</li>
+<li>Finalize the video description.</li>
+<li>Remove irrelevant or misleading keywords.</li>
+<li>Explain which recommendations were accepted or rejected and why.</li>
+</ol>
+<p><strong>Important:</strong> Third-party SEO scores are diagnostic indicators, not YouTube ranking guarantees. Prioritize search intent, technical accuracy, viewer value and metadata relevance. Tags have a limited role in YouTube discovery and are not a substitute for a relevant title and description.</p>
+<label class="done"><input type="checkbox" data-task="5E"> Task 5E done</label></div>
+</section>
+<section class="task" id="task-6" aria-labelledby="t6">
+<span class="num" aria-hidden="true">6</span>
+<div><h3 id="t6"><span class="vh">Task 6: </span>YouTube Analytics and Video Performance Review</h3>
+<p><strong>Objective:</strong> Understand how to evaluate video performance after publishing.</p>
+<p>Research views, impressions, impressions click-through rate, watch time, average view duration, audience retention, subscribers gained, returning viewers, traffic sources and audience engagement.</p>
+<p><strong>Practical Deliverables:</strong></p>
+<ul>
+<li>Explain which metrics indicate audience interest.</li>
+<li>Explain how impressions and click-through rate relate to thumbnail and title performance.</li>
+<li>Explain how audience retention helps identify improvements.</li>
+<li>Explain how traffic sources help evaluate discovery.</li>
+<li>Identify potential improvements for future videos.</li>
+</ul>
+<p>If the channel has insufficient data, use a baseline report and explain which metrics need more time and audience activity before meaningful conclusions can be drawn.</p>
+<label class="done"><input type="checkbox" data-task="6"> Task 6 done</label></div>
+</section>
+<h2>Mentor assessment</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Assessment Area</th>
+<th>Evaluation Criteria</th>
+<th style="text-align: right;">Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YouTube Policies</td>
+<td>Understands platform requirements and creator responsibilities</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>YouTube Studio</td>
+<td>Identifies and explains essential features</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Channel Branding</td>
+<td>Prepares a professional channel identity and configuration plan</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Video Planning</td>
+<td>Develops the required DigitalOcean Ubuntu deployment video concept</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Technical Accuracy</td>
+<td>Demonstrates or explains deployment and verification correctly</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Video Publishing</td>
+<td>Understands the complete YouTube Studio publishing workflow</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>vidIQ Optimization</td>
+<td>Completes keyword and metadata optimization research</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>TubeBuddy Optimization</td>
+<td>Completes keyword and metadata optimization research</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Performance Review</td>
+<td>Understands YouTube Analytics and performance indicators</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Assessment checklist</h3>
+<ul class="checklist" role="list"><li><label><input type="checkbox" data-check="1"> Learner understands YouTube policies and eligibility requirements.</label></li><li><label><input type="checkbox" data-check="2"> Learner can identify essential YouTube Studio features.</label></li><li><label><input type="checkbox" data-check="3"> Channel branding and configuration plan is complete.</label></li><li><label><input type="checkbox" data-check="4"> Required video topic and title are correctly selected.</label></li><li><label><input type="checkbox" data-check="5"> Video outline addresses a genuine client problem.</label></li><li><label><input type="checkbox" data-check="6"> Technical deployment workflow is accurate.</label></li><li><label><input type="checkbox" data-check="7"> Security and credential-protection requirements are followed.</label></li><li><label><input type="checkbox" data-check="8"> Video production plan is complete.</label></li><li><label><input type="checkbox" data-check="9"> YouTube publishing workflow is understood.</label></li><li><label><input type="checkbox" data-check="10"> vidIQ optimization exercise is complete.</label></li><li><label><input type="checkbox" data-check="11"> TubeBuddy optimization exercise is complete.</label></li><li><label><input type="checkbox" data-check="12"> Comparison report is submitted.</label></li><li><label><input type="checkbox" data-check="13"> YouTube Analytics worksheet is complete.</label></li></ul>
+
+<h2>Two-hour session schedule</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th style="text-align: right;">Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task 01 — YouTube Requirements and Policies</td>
+<td style="text-align: right;">10 Minutes</td>
+</tr>
+<tr>
+<td>Task 02 — YouTube Studio Navigation</td>
+<td style="text-align: right;">10 Minutes</td>
+</tr>
+<tr>
+<td>Task 03 — Channel Branding and Configuration</td>
+<td style="text-align: right;">15 Minutes</td>
+</tr>
+<tr>
+<td>Task 04 — Client-Focused Video Planning</td>
+<td style="text-align: right;">25 Minutes</td>
+</tr>
+<tr>
+<td>Task 05 — Video Production and Publishing Workflow</td>
+<td style="text-align: right;">30 Minutes</td>
+</tr>
+<tr>
+<td>Task 05C–05E — vidIQ and TubeBuddy Optimization</td>
+<td style="text-align: right;">20 Minutes</td>
+</tr>
+<tr>
+<td>Task 06 — Analytics and Mentor Assessment</td>
+<td style="text-align: right;">10 Minutes</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>120 Minutes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Session completion criteria</h2>
+<p>The learner must submit:</p>
+<ol>
+<li>YouTube policies and requirements research document.</li>
+<li>YouTube Studio navigation worksheet.</li>
+<li>Professional channel branding and configuration plan.</li>
+<li>Client-focused Ubuntu Linux server deployment video plan.</li>
+<li>Video script or structured outline.</li>
+<li>Video recording or production-ready video file.</li>
+<li>YouTube publishing checklist.</li>
+<li>vidIQ optimization report or worksheet.</li>
+<li>TubeBuddy optimization report or worksheet.</li>
+<li>Comparison of both optimization tools.</li>
+<li>YouTube Analytics review worksheet.</li>
+</ol>
+<p><strong>Completion Standard:</strong> The learner must demonstrate an understanding of YouTube channel management, technical video production, publishing workflows and evidence-based video optimization. Actual channel ownership and publishing must follow applicable platform eligibility requirements.</p>
+
+<div class="next">
+<p>Finish all tasks and pass your mentor’s review before you start Session 5: GitHub and LinkedIn Account Setup</p>
+<a href="/freelancing-training/linux-freelancing-training/session-05/">Open Session 5</a>
+</div>
+</main>
+<footer id="site-footer">
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <a href="/" class="logo"><b><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"></path></svg></b>School Of Freelancing</a>
+          <p style="margin-top:16px">Linux &amp; AI-native training for freelancers and elite professional support for businesses. Founded in <time datetime="2015-02-02">2015</time> by <strong><a href="https://www.linkedin.com/in/anythinglinux/" target="_blank" rel="author noopener noreferrer">Karim (Masum)</a></strong>, Government-Verified Freelancer (Bangladesh).</p>
+          <div class="soc">
+            <a href="https://www.facebook.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">Facebook</a> <a href="https://www.linkedin.com/company/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">LinkedIn</a> <a href="https://www.youtube.com/@SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">YouTube</a> <a href="https://x.com/SchoolOfFreelan" target="_blank" rel="me noopener noreferrer">X</a> <a rel="me noopener noreferrer" href="https://mastodon.social/@schooloffreelancing" target="_blank">Mastodon</a> <a href="https://github.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">GitHub</a> <a href="https://gitlab.com/AnythingLinux/school-of-freelancing" target="_blank" rel="me noopener noreferrer">GitLab</a>
+          </div>
+        </div>
+        <nav aria-label="Footer: Freelancing Training">
+          <h3>Freelancing Training</h3>
+          <ul>
+            <li><a href="/freelancing-training/hermes-agent-training">Hermes Agent Training</a></li>
+            <li><a href="/freelancing-training/fusionpbx-training">FusionPBX VoIP Training</a></li>
+            <li><a href="/freelancing-training/telnyx-sms-api-training">Telnyx SMS API Training</a></li>
+            <li><a href="/freelancing-training/openai-training">OpenAI Developer Training</a></li>
+            <li><a href="/freelancing-training/claude-training">Claude Developer Training</a></li>
+            <li><a href="/freelancing-training/twilio-sms-api-training">Twilio Developer Training</a></li>
+            <li><a href="/freelancing-training">View All Training</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Project Support">
+          <h3>Project Support</h3>
+          <ul>
+            <li><a href="/project-support/telnyx-voip-setup">Telnyx SIP Trunking</a></li>
+            <li><a href="/project-support/odysseus-ai-setup">Odysseus AI Support</a></li>
+            <li><a href="/project-support/linux-server-support">Linux Server Support</a></li>
+            <li><a href="/project-support/ubuntu-linux-support">Ubuntu Linux Support</a></li>
+            <li><a href="/project-support/voice-ai-agent-setup">Voice AI Agent Setup</a></li>
+            <li><a href="/project-support/goautodial-voip-setup">GOautodial VoIP Support</a></li>
+            <li><a href="/project-support">View All Support</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Legal and Resources">
+          <h3>Legal &amp; Resources</h3>
+          <ul>
+            <li><a href="/resource-center/faqs">FAQs</a></li>
+            <li><a href="/locations">Locations</a></li>
+            <li><a href="/legal/refund-policy">Refund Policy</a></li>
+            <li><a href="/legal/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/resource-center">Resource Center</a></li>
+            <li><a href="/legal/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/legal/credential-verification">Credential Verification</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copy">© <time datetime="2015">2015</time>-<time datetime="2027">2027</time> by School Of Freelancing.</p>
+    </div>
+  </footer>
+<script>
+(function(){
+var burger=document.getElementById('burger'),links=document.getElementById('links');
+function closeMenu(){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+burger.addEventListener('click',function(){burger.setAttribute('aria-expanded',String(links.classList.toggle('open')))});
+links.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();burger.focus()}});
+var boxes=[].slice.call(document.querySelectorAll('[data-task]')),bar=document.getElementById('prog'),count=document.getElementById('count'),KEY='sof-session-04',saved=[];
+try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function update(){var d=boxes.filter(function(b){return b.checked}).map(function(b){return b.dataset.task});bar.value=d.length;count.textContent=d.length+' of '+boxes.length+' tasks done';try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+boxes.forEach(function(b){b.checked=saved.indexOf&&saved.indexOf(b.dataset.task)>-1;b.addEventListener('change',update)});
+update();
+var checks=[].slice.call(document.querySelectorAll('[data-check]')),CK='sof-session-04-checklist',ticked=[];
+try{ticked=JSON.parse(localStorage.getItem(CK))||[]}catch(e){}
+checks.forEach(function(c){c.checked=ticked.indexOf&&ticked.indexOf(c.dataset.check)>-1;c.addEventListener('change',function(){try{localStorage.setItem(CK,JSON.stringify(checks.filter(function(x){return x.checked}).map(function(x){return x.dataset.check})))}catch(e){}})});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 38: ZeroClaw Installation on Linux with Domain and SSL | School Of Freelancing</title>
+<meta name="description" content="Session 38 of Linux freelancing training: install ZeroClaw on an Ubuntu Linux server with a domain, SSL and access control.">
+<link rel="canonical" href="https://schooloffreelancing.com/freelancing-training/linux-freelancing-training/session-38/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ECEFF2;--ink:#0C1118;--cobalt:#1F3BFF;--green:#2BD576;--muted:#475160;--line:#C3CAD2;--mono:ui-monospace,'Ubuntu Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.6 'Ubuntu',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(860px,100% - 40px);margin-inline:auto}
+a{color:var(--cobalt);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{background:var(--cobalt);color:#fff;padding:56px 0 64px}
+header a,header :focus-visible{color:#fff;outline-color:#fff}
+.crumbs{font-size:.95rem;margin-bottom:34px}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px}
+.crumbs li+li::before{content:"/" / "";margin-right:10px;opacity:.7}
+.crumbs a{display:inline-block;padding:4px 0;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs [aria-current]{display:inline-block;padding:4px 0;font-weight:700}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:12em}
+.meta{margin-top:18px;font-size:1.15rem}
+.term{margin-top:40px;background:var(--ink);border-radius:10px;padding:24px}
+.term label{display:block;font-weight:700;margin-bottom:8px}
+.term input{width:100%;max-width:320px;font:1rem var(--mono);padding:11px 12px;border:1px solid #6B7889;border-radius:6px;background:#18202A;color:#fff}
+.term input::placeholder{color:#9AA6B6}
+.cmd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;font:clamp(1.05rem,3.4vw,1.6rem)/1.4 var(--mono);color:var(--green)}
+.cmd code::before{content:"$ " / "";color:#9AA6B6}
+button{font-family:inherit;font-size:.95rem;font-weight:700;padding:11px 18px;border-radius:6px;border:2px solid #fff;background:#fff;color:var(--ink);cursor:pointer}
+.hint{font-size:.95rem;color:#C9D1DB;margin-top:10px}
+.progressbar{position:sticky;top:72px;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.progressbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+progress{flex:1;height:10px;appearance:none;border:0;background:var(--paper);border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--paper)}
+progress::-webkit-progress-value{background:var(--cobalt);transition:width .25s}
+progress::-moz-progress-bar{background:var(--cobalt)}
+.count{font-weight:700;white-space:nowrap}
+main{padding:56px 0 72px}
+main h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:56px 0 20px}
+main h2:first-child{margin-top:0}
+.goals{padding-left:22px}
+.goals li,.assess li{margin-bottom:6px}
+.task{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-top:2px solid var(--ink)}
+.num{font-size:3.2rem;font-weight:800;line-height:1;color:var(--cobalt)}
+.task h3{font-size:1.4rem;margin-bottom:12px}
+.task ul{padding-left:20px}
+.task li{margin-bottom:8px;max-width:68ch}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--cobalt)}
+.task:has(:checked) .num{color:#137A43}
+.assess{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 24px 18px 48px}
+.next{margin-top:24px}
+.next p{margin-bottom:20px}
+.next a{display:inline-block;background:var(--cobalt);color:#fff;font-weight:700;padding:13px 22px;border-radius:6px;text-decoration:none}
+.next a:hover{background:var(--ink)}
+#site-footer :focus-visible{outline-color:#fff}
+@media(max-width:560px){.task{grid-template-columns:36px 1fr;gap:10px}.num{font-size:2.2rem}.term{padding:18px}.cmd code{flex-basis:100%;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* site menu and footer */
+ul[role=list],#site-footer ul{list-style:none}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap,#site-footer .wrap{width:min(1160px,100% - 48px)}
+.nav a,#site-footer a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;white-space:nowrap}
+.logo b{width:34px;height:34px;border-radius:6px;background:var(--cobalt);display:grid;place-items:center;flex:none}
+.logo svg{width:18px;height:18px;fill:#fff}
+.links{display:flex;gap:6px;align-items:center}
+.links a{display:block;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.97rem}
+.nav .links a:hover{background:var(--ink);color:#fff}
+.nav .links a[aria-current]{background:#DEE3E8}
+.nav .links a[aria-current]:hover{background:var(--ink)}
+.nav .links a.cta{margin-left:8px;padding:11px 22px;background:var(--cobalt);color:#fff}
+.nav .links a.cta:hover{background:var(--ink)}
+.burger{display:none;width:46px;height:46px;padding:0;border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font-size:1.2rem}
+.burger[aria-expanded=true]{background:var(--ink);color:#fff}
+#site-footer{background:var(--ink);color:#C9D1DB;padding:64px 0 32px;border-top:1px solid #2A3440}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px}
+.fg p{font-size:.95rem;margin-bottom:14px}
+.fg h3{color:#fff;font-size:1.05rem;margin-bottom:16px}
+.fg li a{display:inline-block;padding:4px 0;font-size:.95rem}
+#site-footer .logo,#site-footer strong,#site-footer a:hover{color:#fff}
+#site-footer p a{text-decoration:underline;text-underline-offset:3px}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.soc a{padding:7px 13px;border-radius:4px;border:1px solid #3A4552;font-size:.85rem}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid #2A3440;font-size:.88rem}
+@media(max-width:1000px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;padding:10px 16px 16px;box-shadow:0 18px 30px rgba(12,17,24,.16)}
+.links.open{display:flex}.burger{display:block}
+.nav .links a.cta{margin:8px 0 0;text-align:center}
+}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+@media(max-width:360px){.logo{font-size:.95rem}}
+
+/* session 2 content */
+main h3{font-size:1.4rem;margin:32px 0 14px}
+.task h3{margin-top:0}
+.task p{margin:14px 0 8px;max-width:68ch}
+.task ol,.goals{padding-left:22px}
+main>p{margin:12px 0;max-width:68ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+th{background:#DEE3E8}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.task .num{font-size:2.6rem}
+.checklist input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--cobalt)}
+.task>div{min-width:0}
+h4{font-size:1.15rem;margin:24px 0 10px}
+pre{background:var(--ink);color:#fff;border-radius:8px;padding:14px 16px;margin:10px 0;overflow-x:auto;font:.95rem/1.6 var(--mono)}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+:not(pre)>code{background:#DEE3E8;border-radius:4px;padding:1px 5px}
+blockquote{margin:16px 0;padding:14px 18px;background:#fff;border-left:4px solid var(--cobalt)}
+.task blockquote p{margin:0}
+@media(max-width:560px){.task{grid-template-columns:44px 1fr}.task .num{font-size:2rem}}
+main .wrap,main{min-width:0}
+.tick{text-align:center}
+.tick input{width:22px;height:22px;accent-color:var(--cobalt);cursor:pointer}
+blockquote p{margin:0}
+main .wrap,main{min-width:0}
+.tick{text-align:center}
+.tick input{width:22px;height:22px;accent-color:var(--cobalt);cursor:pointer}
+blockquote p{margin:0}
+header a{color:#fff}
+</style>
+</head>
+<body>
+<nav class="nav" id="site-nav" aria-label="Main navigation">
+  <div class="wrap bar">
+    <a class="logo" href="https://schooloffreelancing.com/" aria-label="School Of Freelancing Home"><b><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></b>School Of Freelancing</a>
+    <ul class="links" id="links" role="list">
+      <li><a href="https://schooloffreelancing.com/freelancing-training" aria-current="true">Freelancing Training</a></li>
+      <li><a href="https://schooloffreelancing.com/project-support">Project Support</a></li>
+      <li><a href="https://schooloffreelancing.com/resource-center/testimonials">Testimonials</a></li>
+      <li><a href="https://schooloffreelancing.com/about-us">About Us</a></li>
+      <li><a href="https://schooloffreelancing.com/contact-us" class="cta">Contact Us</a></li>
+    </ul>
+    <button class="burger" id="burger" type="button" aria-label="Toggle menu" aria-controls="links" aria-expanded="false"><span aria-hidden="true">&#9776;</span></button>
+  </div>
+</nav>
+<header><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol role="list">
+<li><a href="https://schooloffreelancing.com/">Home</a></li>
+<li><a href="https://schooloffreelancing.com/freelancing-training">All Training</a></li>
+<li><a href="/freelancing-training/linux-freelancing-training">Linux Freelancing Training</a></li>
+<li><span aria-current="page">Session 38</span></li>
+</ol>
+</nav>
+<h1>ZeroClaw Installation on Linux with Domain and SSL</h1>
+<p class="meta">Session 38. Install ZeroClaw on an Ubuntu VPS, publish it with a domain and SSL, then package it as a freelance service. 120 minutes, intermediate level, 100 points.</p>
+</div></header>
+<div class="progressbar"><div class="wrap"><progress id="prog" max="9" value="0" aria-label="Task progress"></progress><span class="count" id="count" aria-live="polite">0 of 9 tasks done</span></div></div>
+<main class="wrap">
+<h2>Client job scenario (simulated)</h2>
+<p>A small web agency wants a lightweight AI assistant on its own Linux VPS. Approved staff will use it through Telegram and a web dashboard on a company subdomain with SSL.</p>
+<h2>Learning outcomes</h2>
+<ul>
+<li>Install ZeroClaw from the official source and connect an LLM provider.</li>
+<li>Publish the gateway safely through a domain with HTTPS.</li>
+<li>Operate, back up and market the work as a freelance service.</li>
+</ul>
+<h2>Architecture and stack</h2>
+<p>Browser → HTTPS → Nginx → ZeroClaw gateway (localhost:42617) → agent and approved tools → LLM provider API. Telegram connects to the same agent.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS</td>
+<td>Ubuntu Linux Server (a supported LTS release compatible with the application)</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>ZeroClaw, latest stable release from <code>github.com/zeroclaw-labs/zeroclaw</code></td>
+</tr>
+<tr>
+<td>Setup</td>
+<td><code>zeroclaw quickstart</code></td>
+</tr>
+<tr>
+<td>Service</td>
+<td><code>zeroclaw service install</code> (systemd)</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>Loopback port 42617 with pairing required</td>
+</tr>
+<tr>
+<td>Web</td>
+<td>Nginx reverse proxy with WebSocket support</td>
+</tr>
+<tr>
+<td>SSL</td>
+<td>Let's Encrypt with Certbot</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>Telegram with allowed users only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use only the official repository; other sites and packages using the ZeroClaw name are not affiliated. Check release notes and security advisories before class and each client deployment.</p>
+<h2>Before class</h2>
+<p>VPS with SSH keys and a non-root user, a subdomain with a DNS record pointing to the VPS, LLM API key with spending limit, Telegram bot token, and publishing and freelance accounts.</p>
+<h2>Client requirements</h2>
+<p>Record: use cases, authorised users, data sensitivity, provider and budget, permitted tools, approvals, domain, backup retention, support period and acceptance criteria.</p>
+<h2>Hands-on tasks</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Work</th>
+<th>Deliverable</th>
+<th>Done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Server preparation</td>
+<td>Updates, dedicated user, firewall (allow SSH first), DNS check</td>
+<td>Server record</td>
+<td class="tick"><input type="checkbox" data-task="1" aria-label="Task 1 done"></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Installation</td>
+<td>Download and inspect the official install script, then run it without sudo; verify the version</td>
+<td>Working CLI</td>
+<td class="tick"><input type="checkbox" data-task="2" aria-label="Task 2 done"></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Provider setup</td>
+<td><code>zeroclaw quickstart</code>; protect <code>~/.zeroclaw/config.toml</code>; set a spending limit</td>
+<td>Successful test reply</td>
+<td class="tick"><input type="checkbox" data-task="3" aria-label="Task 3 done"></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Service management</td>
+<td><code>zeroclaw service install</code> and <code>zeroclaw service start</code>; enable user lingering</td>
+<td>Running service</td>
+<td class="tick"><input type="checkbox" data-task="4" aria-label="Task 4 done"></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Gateway and pairing</td>
+<td>Keep the loopback binding and pairing on; pair one client</td>
+<td>Paired and rejected client tests</td>
+<td class="tick"><input type="checkbox" data-task="5" aria-label="Task 5 done"></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Domain and SSL</td>
+<td>Nginx with WebSocket support, extra access control, Let's Encrypt and renewal test</td>
+<td>Valid HTTPS URL</td>
+<td class="tick"><input type="checkbox" data-task="6" aria-label="Task 6 done"></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Telegram and tool security</td>
+<td>Allowed users only; keep supervised autonomy</td>
+<td>Access matrix</td>
+<td class="tick"><input type="checkbox" data-task="7" aria-label="Task 7 done"></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Operations and recovery</td>
+<td>Logs, <code>zeroclaw doctor</code>, reboot test, update plan, backup and restore</td>
+<td>Runbook</td>
+<td class="tick"><input type="checkbox" data-task="8" aria-label="Task 8 done"></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Portfolio and marketing</td>
+<td>Documentation, freelance profiles, video, social posts</td>
+<td>Published links</td>
+<td class="tick"><input type="checkbox" data-task="9" aria-label="Task 9 done"></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Security requirements</h2>
+<ul>
+<li>Never run ZeroClaw as root; do not expose port 42617 publicly.</li>
+<li>Keep pairing enabled: without it the gateway answers unauthenticated requests.</li>
+<li>Add access control at Nginx, such as an IP allowlist or a login, as a second layer.</li>
+<li>Keep supervised autonomy; do not use YOLO mode on a client server.</li>
+<li>Keep keys, tokens and pairing codes out of Git, screenshots and videos.</li>
+<li>Use demo data and require approval before production changes.</li>
+</ul>
+<h2>Training schedule</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client requirements and server preparation</td>
+<td>10 minutes</td>
+</tr>
+<tr>
+<td>Installation and provider setup</td>
+<td>20 minutes</td>
+</tr>
+<tr>
+<td>Service management and pairing</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td>Domain, Nginx and SSL</td>
+<td>25 minutes</td>
+</tr>
+<tr>
+<td>Telegram and access control</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td>Troubleshooting, backup and recovery</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td>Documentation and portfolio</td>
+<td>10 minutes</td>
+</tr>
+<tr>
+<td>YouTube recording and publishing</td>
+<td>5 minutes</td>
+</tr>
+<tr>
+<td>Social promotion and mentor review</td>
+<td>5 minutes</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>120 minutes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Troubleshooting</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zeroclaw</code> not found</td>
+<td>Shell PATH</td>
+</tr>
+<tr>
+<td>Gateway not running</td>
+<td><code>zeroclaw status</code>, <code>zeroclaw doctor</code>, service logs</td>
+</tr>
+<tr>
+<td>502 from Nginx</td>
+<td>Service state and port 42617</td>
+</tr>
+<tr>
+<td>Certificate fails</td>
+<td>DNS record and ports 80 and 443</td>
+</tr>
+<tr>
+<td>Pairing fails</td>
+<td>Code expired or already used</td>
+</tr>
+<tr>
+<td>Bot silent</td>
+<td>Token and allowed users</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Mentor assessment</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements and server preparation</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Installation and provider setup</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Service management and pairing</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Domain, Nginx and SSL</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Security and access control</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Operations, backup and recovery</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Documentation and portfolio</td>
+<td>5</td>
+</tr>
+<tr>
+<td>YouTube video and social promotion</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pass mark (suggested):</strong> 70, with working HTTPS and no unauthorised access.</p>
+<h2>Freelance service marketing</h2>
+<p><strong>Service title:</strong> ZeroClaw installation on Linux with domain and SSL</p>
+<p><strong>Proposal must state:</strong> scope, exclusions, API costs, data handling, risks, timeline, acceptance criteria and support terms.</p>
+<p><strong>Video outline:</strong> client problem, architecture, HTTPS dashboard, Telegram demonstration, rejected-access test, services offered.</p>
+<p>Label the work as a training project. Do not claim real clients or promise business results.</p>
+<h2>Scope boundary</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Installation and infrastructure support</th>
+<th>Advanced work (specialist)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deployment, domain, SSL and provider setup</td>
+<td>Custom tools, plugins and MCP servers</td>
+</tr>
+<tr>
+<td>Channel setup, access control and backup</td>
+<td>Multi-agent or business-critical automation</td>
+</tr>
+<tr>
+<td>Updates and troubleshooting</td>
+<td>Custom API and application development</td>
+</tr>
+<tr>
+<td>Basic hardening</td>
+<td>Security audit and compliance</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Completion checklist</h2>
+<ul class="checklist" role="list"><li><label><input type="checkbox" data-check="1"> Official release and advisories checked</label></li><li><label><input type="checkbox" data-check="2"> Domain opens over HTTPS; renewal tested</label></li><li><label><input type="checkbox" data-check="3"> Unpaired clients and unknown users are blocked</label></li><li><label><input type="checkbox" data-check="4"> Port 42617 not publicly reachable</label></li><li><label><input type="checkbox" data-check="5"> Service survives logout and reboot</label></li><li><label><input type="checkbox" data-check="6"> Backup restored in a test</label></li><li><label><input type="checkbox" data-check="7"> Portfolio, video and posts reviewed and published</label></li></ul>
+<div class="next">
+<p>Finish all tasks and pass your mentor’s review before you start Session 39.</p>
+<a href="/freelancing-training/linux-freelancing-training/session-39/">Open Session 39</a>
+</div>
+</main>
+<footer id="site-footer">
+    <div class="wrap">
+      <div class="fg">
+        <div>
+          <a href="/" class="logo"><b><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"></path></svg></b>School Of Freelancing</a>
+          <p style="margin-top:16px">Linux &amp; AI-native training for freelancers and elite professional support for businesses. Founded in <time datetime="2015-02-02">2015</time> by <strong><a href="https://www.linkedin.com/in/anythinglinux/" target="_blank" rel="author noopener noreferrer">Karim (Masum)</a></strong>, Government-Verified Freelancer.</p>
+          <div class="soc">
+            <a href="https://www.facebook.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">Facebook</a> <a href="https://www.linkedin.com/company/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">LinkedIn</a> <a href="https://www.youtube.com/@SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">YouTube</a> <a href="https://x.com/SchoolOfFreelan" target="_blank" rel="me noopener noreferrer">X</a> <a rel="me noopener noreferrer" href="https://mastodon.social/@schooloffreelancing" target="_blank">Mastodon</a> <a href="https://github.com/SchoolOfFreelancing" target="_blank" rel="me noopener noreferrer">GitHub</a> <a href="https://gitlab.com/AnythingLinux/school-of-freelancing" target="_blank" rel="me noopener noreferrer">GitLab</a>
+          </div>
+        </div>
+        <nav aria-label="Footer: Freelancing Training">
+          <h3>Freelancing Training</h3>
+          <ul>
+            <li><a href="/freelancing-training/hermes-agent-training">Hermes Agent Training</a></li>
+            <li><a href="/freelancing-training/fusionpbx-training">FusionPBX VoIP Training</a></li>
+            <li><a href="/freelancing-training/telnyx-sms-api-training">Telnyx SMS API Training</a></li>
+            <li><a href="/freelancing-training/openai-training">OpenAI Developer Training</a></li>
+            <li><a href="/freelancing-training/claude-training">Claude Developer Training</a></li>
+            <li><a href="/freelancing-training/twilio-sms-api-training">Twilio Developer Training</a></li>
+            <li><a href="/freelancing-training">View All Training</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Project Support">
+          <h3>Project Support</h3>
+          <ul>
+            <li><a href="/project-support/telnyx-voip-setup">Telnyx SIP Trunking</a></li>
+            <li><a href="/project-support/odysseus-ai-setup">Odysseus AI Support</a></li>
+            <li><a href="/project-support/linux-server-support">Linux Server Support</a></li>
+            <li><a href="/project-support/ubuntu-linux-support">Ubuntu Linux Support</a></li>
+            <li><a href="/project-support/voice-ai-agent-setup">Voice AI Agent Setup</a></li>
+            <li><a href="/project-support/goautodial-voip-setup">GOautodial VoIP Support</a></li>
+            <li><a href="/project-support">View All Support</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer: Legal and Resources">
+          <h3>Legal &amp; Resources</h3>
+          <ul>
+            <li><a href="/resource-center/faqs">FAQs</a></li>
+            <li><a href="/locations">Locations</a></li>
+            <li><a href="/legal/refund-policy">Refund Policy</a></li>
+            <li><a href="/legal/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/resource-center">Resource Center</a></li>
+            <li><a href="/legal/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/legal/credential-verification">Credential Verification</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copy">© <time datetime="2015">2015</time>-<time datetime="2027">2027</time> by School Of Freelancing.</p>
+    </div>
+  </footer>
+<script>
+(function(){
+var burger=document.getElementById('burger'),links=document.getElementById('links');
+function closeMenu(){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+burger.addEventListener('click',function(){burger.setAttribute('aria-expanded',String(links.classList.toggle('open')))});
+links.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();burger.focus()}});
+var boxes=[].slice.call(document.querySelectorAll('[data-task]')),bar=document.getElementById('prog'),count=document.getElementById('count'),KEY='sof-session-38',saved=[];
+try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function update(){var d=boxes.filter(function(b){return b.checked}).map(function(b){return b.dataset.task});bar.value=d.length;count.textContent=d.length+' of '+boxes.length+' tasks done';try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+boxes.forEach(function(b){b.checked=saved.indexOf&&saved.indexOf(b.dataset.task)>-1;b.addEventListener('change',update)});
+update();
+var checks=[].slice.call(document.querySelectorAll('[data-check]')),CK='sof-session-38-checklist',ticked=[];
+try{ticked=JSON.parse(localStorage.getItem(CK))||[]}catch(e){}
+checks.forEach(function(c){c.checked=ticked.indexOf&&ticked.indexOf(c.dataset.check)>-1;c.addEventListener('change',function(){try{localStorage.setItem(CK,JSON.stringify(checks.filter(function(x){return x.checked}).map(function(x){return x.dataset.check})))}catch(e){}})});
+})();
+</script>
+</body>
+</html>
